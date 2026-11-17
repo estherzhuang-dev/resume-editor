@@ -1,0 +1,13 @@
+# 后端依赖清单（Python 3.10+）
+# 安装方式：pip install -r requirements.txt
+
+fastapi            # Web 框架
+uvicorn[standard]  # 本地运行服务器
+sqlalchemy         # 数据库 ORM（操作 SQLite）
+pydantic           # 数据校验（FastAPI 依赖）
+python-dotenv      # 读取 .env 配置文件
+python-multipart   # 文件上传（简历文件）
+
+# —— AI SDK（写代码时按你们手上的 key 二选一，未用的可删）——
+# anthropic         # Claude 官方 SDK
+# openai            # OpenAI 兼容接口（DeepSeek / Moonshot / GLM / OpenAI 等通用）

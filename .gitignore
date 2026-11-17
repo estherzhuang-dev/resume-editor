@@ -1,0 +1,26 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# 环境变量（含 API key，绝不能提交）
+.env
+
+# 数据库文件（只保留 .gitkeep 占位）
+database/*
+!database/.gitkeep
+
+# 用户上传的文件（只保留 .gitkeep 占位）
+uploads/*
+!uploads/.gitkeep
+
+# IDE / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
