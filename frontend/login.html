@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeUp — Sign in</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Resume<span>Up</span></a>
+    <div class="topbar__actions">
+      <a class="topbar__link" href="app.html">← Back to workbench</a>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab is-active" data-mode="login">Sign in</button>
+        <button class="auth-tab" data-mode="register">Create account</button>
+      </div>
+
+      <form id="auth-form">
+        <label class="field">
+          <span>Username</span>
+          <input type="text" id="username" autocomplete="username" required>
+        </label>
+        <label class="field" id="email-field" hidden>
+          <span>Email (optional)</span>
+          <input type="email" id="email" autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="password" autocomplete="current-password" required>
+        </label>
+        <p class="auth-error" id="auth-error" hidden></p>
+        <button class="btn" type="submit" id="submit-btn">Sign in</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

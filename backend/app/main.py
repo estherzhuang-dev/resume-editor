@@ -7,12 +7,12 @@ import json
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, UploadFile, File
+from fastapi import FastAPI, HTTPException, Request, UploadFile, File, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pypdf import PdfReader
 
-from . import ai_client, knowledge, db
+from . import ai_client, knowledge, db, auth
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FRONTEND_DIR = ROOT / "frontend"
@@ -80,6 +80,45 @@ def health():
 @app.get("/api/records")
 def records(limit: int = 20):
     return db.recent_records(limit)
+
+
+@app.post("/api/auth/register")
+async def register(request: Request):
+    body = await request.json()
+    username = str(body.get("username", "")).strip()
+    password = str(body.get("password", ""))
+    email = body.get("email") or None
+    if not username or not password:
+        raise HTTPException(status_code=400, detail="username and password are required")
+    if len(password) < 6:
+        raise HTTPException(status_code=400, detail="password must be at least 6 characters")
+    if db.get_user_by_username(username):
+        raise HTTPException(status_code=409, detail="username already taken")
+    uid = db.create_user(username, auth.hash_password(password), email)
+    return {"token": auth.create_token(uid), "user_id": uid, "username": username}
+
+
+@app.post("/api/auth/login")
+async def login(request: Request):
+    body = await request.json()
+    username = str(body.get("username", "")).strip()
+    password = str(body.get("password", ""))
+    user = db.get_user_by_username(username)
+    if not user or not auth.verify_password(password, user["password_hash"]):
+        raise HTTPException(status_code=401, detail="invalid username or password")
+    return {"token": auth.create_token(user["id"]), "user_id": user["id"], "username": user["username"]}
+
+
+@app.get("/api/auth/me")
+def me(authorization: str = Header(default="")):
+    token = (authorization or "").removeprefix("Bearer ").strip()
+    uid = auth.verify_token(token) if token else None
+    if not uid:
+        raise HTTPException(status_code=401, detail="not authenticated")
+    user = db.get_user_by_id(uid)
+    if not user:
+        raise HTTPException(status_code=401, detail="user not found")
+    return {"user_id": user["id"], "username": user["username"], "email": user["email"]}
 
 
 @app.post("/api/ai/{task}")

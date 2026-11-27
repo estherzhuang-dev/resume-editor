@@ -10,16 +10,27 @@
   <header class="topbar">
     <a class="wordmark" href="index.html">Resume<span>Up</span></a>
     <div class="topbar__actions">
-      <a class="topbar__link" href="#">Sign in</a>
+      <a class="topbar__link" href="login.html">Sign in</a>
     </div>
   </header>
 
   <main class="workbench">
-    <!-- 左：个人中心（未登录态） -->
+    <!-- 左：个人中心（未登录 / 已登录两态） -->
     <aside class="panel">
-      <div class="panel__avatar">👤</div>
-      <button class="btn btn--ghost btn--sm">Sign in / Register</button>
-      <p class="panel__hint">Sign in to save your resumes and history.</p>
+      <div id="panel-logged-out">
+        <div class="panel__avatar">👤</div>
+        <a class="btn btn--ghost btn--sm" href="login.html">Sign in / Register</a>
+        <p class="panel__hint">Sign in to save your resumes and history.</p>
+      </div>
+      <div id="panel-logged-in" hidden>
+        <div class="panel__avatar" id="panel-avatar">👤</div>
+        <div class="panel__name" id="panel-username"></div>
+        <div class="panel__stats">
+          <div class="stat"><span class="stat__num">0</span><span class="stat__label">Resumes</span></div>
+          <div class="stat"><span class="stat__num">0</span><span class="stat__label">Applied</span></div>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="signout-btn">Sign out</button>
+      </div>
     </aside>
 
     <!-- 右：岗位分类 / 具体岗位 -->

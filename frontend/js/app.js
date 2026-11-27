@@ -1,4 +1,7 @@
-// Workbench: domain grid <-> role list, then hand off to workshop.html
+// Workbench: domain grid <-> role list, then hand off to workshop.html.
+// Also handles the auth state of the left panel.
+
+const API_BASE = location.protocol === 'file:' ? 'http://localhost:8000' : '';
 
 const domainGrid = document.getElementById('domain-grid');
 const roleGrid = document.getElementById('role-grid');
@@ -55,4 +58,40 @@ roleGrid.addEventListener('click', e => {
 
 backLink.addEventListener('click', showDomains);
 
+/* ---------- auth state ---------- */
+const loggedOut = document.getElementById('panel-logged-out');
+const loggedIn = document.getElementById('panel-logged-in');
+const signoutBtn = document.getElementById('signout-btn');
+
+async function initAuth() {
+  const token = localStorage.getItem('resumeup_token');
+  if (!token) { loggedOut.hidden = false; loggedIn.hidden = true; return; }
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/me`, {
+      headers: { 'Authorization': `Bearer ${token}` },
+    });
+    if (res.ok) {
+      const user = await res.json();
+      document.getElementById('panel-username').textContent = user.username;
+      document.getElementById('panel-avatar').textContent = (user.username[0] || '?').toUpperCase();
+      loggedOut.hidden = true;
+      loggedIn.hidden = false;
+    } else {
+      localStorage.removeItem('resumeup_token');
+      loggedOut.hidden = false;
+      loggedIn.hidden = true;
+    }
+  } catch (e) {
+    loggedOut.hidden = false;
+    loggedIn.hidden = true;
+  }
+}
+
+signoutBtn.addEventListener('click', () => {
+  localStorage.removeItem('resumeup_token');
+  localStorage.removeItem('resumeup_username');
+  location.reload();
+});
+
 renderDomains();
+initAuth();

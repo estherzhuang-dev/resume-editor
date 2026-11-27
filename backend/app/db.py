@@ -144,3 +144,31 @@ def recent_records(limit=20):
         (limit,)).fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
+
+def create_user(username, password_hash, email=None):
+    _ensure()
+    conn = _connect()
+    c = conn.cursor()
+    c.execute("INSERT INTO users (username, password_hash, email) VALUES (?,?,?)",
+              (username, password_hash, email))
+    conn.commit()
+    uid = c.lastrowid
+    conn.close()
+    return uid
+
+
+def get_user_by_username(username):
+    _ensure()
+    conn = _connect()
+    row = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
+def get_user_by_id(user_id):
+    _ensure()
+    conn = _connect()
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    conn.close()
+    return dict(row) if row else None
