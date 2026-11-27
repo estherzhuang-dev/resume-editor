@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeUp — Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Resume<span>Up</span></a>
+    <div class="topbar__actions">
+      <span class="topbar__link" id="admin-user"></span>
+      <a class="topbar__link" href="app.html">← Back</a>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <aside class="admin-sidebar">
+      <button class="admin-nav is-active" data-view="categories">Categories</button>
+      <button class="admin-nav" data-view="jobs">Jobs (JD library)</button>
+      <button class="admin-nav" data-view="users">Users</button>
+      <button class="admin-nav" data-view="records">AI Records</button>
+    </aside>
+    <section class="admin-content" id="admin-content"></section>
+  </main>
+
+  <!-- 岗位编辑弹窗 -->
+  <div class="modal" id="job-modal" hidden>
+    <div class="modal__card">
+      <h3 id="modal-title">Edit job</h3>
+      <label class="field"><span>Title</span><input id="j-title"></label>
+      <label class="field"><span>Domain</span><input id="j-domain"></label>
+      <label class="field"><span>Function family</span><input id="j-function"></label>
+      <label class="field"><span>Base JD</span><textarea id="j-basejd" rows="6"></textarea></label>
+      <div class="modal__actions">
+        <button class="btn" id="job-save">Save</button>
+        <button class="btn btn--ghost btn--sm" id="job-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

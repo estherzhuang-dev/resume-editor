@@ -78,7 +78,8 @@ def health():
 
 
 @app.get("/api/records")
-def records(limit: int = 20):
+def records(limit: int = 20, authorization: str = Header(default="")):
+    require_admin(authorization)
     return db.recent_records(limit)
 
 
@@ -118,7 +119,7 @@ def me(authorization: str = Header(default="")):
     user = db.get_user_by_id(uid)
     if not user:
         raise HTTPException(status_code=401, detail="user not found")
-    return {"user_id": user["id"], "username": user["username"], "email": user["email"]}
+    return {"user_id": user["id"], "username": user["username"], "email": user["email"], "role": user["role"]}
 
 
 def current_user(authorization: str):
@@ -130,6 +131,37 @@ def current_user(authorization: str):
     if not user:
         raise HTTPException(status_code=401, detail="user not found")
     return user
+
+
+_admin_ensured = False
+
+
+def ensure_admin():
+    global _admin_ensured
+    if _admin_ensured:
+        return
+    _admin_ensured = True
+    username = os.getenv("ADMIN_USERNAME", "admin").strip()
+    password = os.getenv("ADMIN_PASSWORD", "admin123")
+    if not username or not password:
+        return
+    user = db.get_user_by_username(username)
+    if not user:
+        db.create_user(username, auth.hash_password(password), None)
+        user = db.get_user_by_username(username)
+    if user and user.get("role") != "admin":
+        db.set_user_role(user["id"], "admin")
+
+
+def require_admin(authorization: str):
+    ensure_admin()
+    user = current_user(authorization)
+    if user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="admin only")
+    return user
+
+
+ensure_admin()
 
 
 @app.post("/api/resumes")
@@ -182,6 +214,96 @@ def list_applications(authorization: str = Header(default="")):
 def stats(authorization: str = Header(default="")):
     user = current_user(authorization)
     return db.get_user_stats(user["id"])
+
+
+@app.get("/api/admin/categories")
+def admin_categories(authorization: str = Header(default="")):
+    require_admin(authorization)
+    return db.list_categories()
+
+
+@app.post("/api/admin/categories")
+async def admin_create_category(request: Request, authorization: str = Header(default="")):
+    require_admin(authorization)
+    body = await request.json()
+    name = str(body.get("name", "")).strip()
+    if not name:
+        raise HTTPException(status_code=400, detail="name is required")
+    return {"id": db.create_category(name, body.get("parent_id"))}
+
+
+@app.put("/api/admin/categories/{cat_id}")
+async def admin_update_category(cat_id: int, request: Request, authorization: str = Header(default="")):
+    require_admin(authorization)
+    body = await request.json()
+    name = str(body.get("name", "")).strip()
+    if not name:
+        raise HTTPException(status_code=400, detail="name is required")
+    db.update_category(cat_id, name)
+    return {"ok": True}
+
+
+@app.delete("/api/admin/categories/{cat_id}")
+def admin_delete_category(cat_id: int, authorization: str = Header(default="")):
+    require_admin(authorization)
+    try:
+        db.delete_category(cat_id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"ok": True}
+
+
+@app.get("/api/admin/jobs")
+def admin_jobs(authorization: str = Header(default="")):
+    require_admin(authorization)
+    return db.list_jobs()
+
+
+@app.post("/api/admin/jobs")
+async def admin_create_job(request: Request, authorization: str = Header(default="")):
+    require_admin(authorization)
+    body = await request.json()
+    jid = db.create_job(
+        str(body.get("job_id", "")).strip(),
+        str(body.get("title", "")).strip(),
+        str(body.get("domain", "")).strip(),
+        str(body.get("function_family", "")).strip(),
+        body.get("category_id"),
+        body.get("base_jd"),
+    )
+    return {"id": jid}
+
+
+@app.put("/api/admin/jobs/{job_pk}")
+async def admin_update_job(job_pk: int, request: Request, authorization: str = Header(default="")):
+    require_admin(authorization)
+    body = await request.json()
+    db.update_job(job_pk, **body)
+    return {"ok": True}
+
+
+@app.delete("/api/admin/jobs/{job_pk}")
+def admin_delete_job(job_pk: int, authorization: str = Header(default="")):
+    require_admin(authorization)
+    db.delete_job(job_pk)
+    return {"ok": True}
+
+
+@app.get("/api/admin/users")
+def admin_users(authorization: str = Header(default="")):
+    require_admin(authorization)
+    return db.list_users()
+
+
+@app.put("/api/admin/users/{user_id}")
+async def admin_update_user(user_id: int, request: Request, authorization: str = Header(default="")):
+    require_admin(authorization)
+    body = await request.json()
+    if "disabled" in body:
+        db.set_user_disabled(user_id, body["disabled"])
+    if "role" in body:
+        db.set_user_role(user_id, body["role"])
+    return {"ok": True}
 
 
 @app.post("/api/ai/{task}")

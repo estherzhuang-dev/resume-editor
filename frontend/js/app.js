@@ -74,6 +74,8 @@ async function initAuth() {
       const user = await res.json();
       document.getElementById('panel-username').textContent = user.username;
       document.getElementById('panel-avatar').textContent = (user.username[0] || '?').toUpperCase();
+      const adminLink = document.getElementById('admin-link');
+      if (adminLink) adminLink.style.display = (user.role === 'admin') ? '' : 'none';
       loggedOut.hidden = true;
       loggedIn.hidden = false;
       loadDashboard();

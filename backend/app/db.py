@@ -17,7 +17,7 @@ DOMAIN_ORDER = [
 ]
 
 SCHEMA = [
-    "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password_hash TEXT, email TEXT, role TEXT DEFAULT 'user', created_at DATETIME DEFAULT CURRENT_TIMESTAMP)",
+    "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password_hash TEXT, email TEXT, role TEXT DEFAULT 'user', disabled INTEGER DEFAULT 0, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)",
     "CREATE TABLE IF NOT EXISTS job_categories (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, parent_id INTEGER, sort_order INTEGER DEFAULT 0)",
     "CREATE TABLE IF NOT EXISTS jobs (id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT UNIQUE, category_id INTEGER, title TEXT, brief TEXT, domain TEXT, function_family TEXT, engagement_levels TEXT, key_behaviours_top3 TEXT, key_skills_top3 TEXT, behaviour_profile TEXT, tech_profile TEXT, jd_signals TEXT, core_deliverables TEXT, entry_difficulty INTEGER, competition INTEGER, conversion TEXT, base_jd TEXT, parsed_requirements TEXT, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP)",
     "CREATE TABLE IF NOT EXISTS behaviours (code TEXT PRIMARY KEY, name TEXT, level_1_baseline TEXT, level_2_important TEXT, level_3_critical TEXT, how_to_prove TEXT)",
@@ -50,6 +50,11 @@ def init_db():
     conn = _connect()
     for stmt in SCHEMA:
         conn.execute(stmt)
+    # 迁移：老库补 disabled 字段
+    try:
+        conn.execute("ALTER TABLE users ADD COLUMN disabled INTEGER DEFAULT 0")
+    except Exception:
+        pass
     conn.commit()
     conn.close()
 
@@ -245,3 +250,129 @@ def get_user_stats(user_id):
     applied = conn.execute("SELECT COUNT(*) FROM job_applications WHERE user_id = ?", (user_id,)).fetchone()[0]
     conn.close()
     return {"resumes": resumes, "applied": applied}
+
+
+def list_categories():
+    _ensure()
+    conn = _connect()
+    rows = conn.execute("""
+        SELECT c.id, c.name, c.parent_id,
+               (SELECT COUNT(*) FROM jobs j WHERE j.category_id = c.id) AS job_count
+        FROM job_categories c ORDER BY c.id
+    """).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def create_category(name, parent_id=None):
+    _ensure()
+    conn = _connect()
+    c = conn.cursor()
+    c.execute("INSERT INTO job_categories (name, parent_id) VALUES (?,?)", (name, parent_id))
+    conn.commit()
+    cid = c.lastrowid
+    conn.close()
+    return cid
+
+
+def update_category(cat_id, name):
+    _ensure()
+    conn = _connect()
+    conn.execute("UPDATE job_categories SET name = ? WHERE id = ?", (name, cat_id))
+    conn.commit()
+    conn.close()
+
+
+def delete_category(cat_id):
+    _ensure()
+    conn = _connect()
+    job_count = conn.execute("SELECT COUNT(*) FROM jobs WHERE category_id = ?", (cat_id,)).fetchone()[0]
+    child_count = conn.execute("SELECT COUNT(*) FROM job_categories WHERE parent_id = ?", (cat_id,)).fetchone()[0]
+    if job_count or child_count:
+        conn.close()
+        raise ValueError("has jobs or sub-categories")
+    conn.execute("DELETE FROM job_categories WHERE id = ?", (cat_id,))
+    conn.commit()
+    conn.close()
+
+
+def list_jobs():
+    _ensure()
+    conn = _connect()
+    rows = conn.execute("""
+        SELECT id, job_id, title, domain, function_family, base_jd, brief,
+               entry_difficulty, competition, updated_at
+        FROM jobs ORDER BY id
+    """).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def get_job(job_pk):
+    _ensure()
+    conn = _connect()
+    row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_pk,)).fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
+def create_job(job_id, title, domain, function_family, category_id=None, base_jd=None):
+    _ensure()
+    conn = _connect()
+    c = conn.cursor()
+    c.execute("""INSERT INTO jobs (job_id, category_id, title, domain, function_family, base_jd)
+                 VALUES (?,?,?,?,?,?)""", (job_id, category_id, title, domain, function_family, base_jd))
+    conn.commit()
+    jid = c.lastrowid
+    conn.close()
+    return jid
+
+
+def update_job(job_pk, **fields):
+    _ensure()
+    conn = _connect()
+    allowed = {"title", "domain", "function_family", "base_jd", "brief", "category_id", "entry_difficulty", "competition"}
+    sets, vals = [], []
+    for k, v in fields.items():
+        if k in allowed:
+            sets.append(f"{k} = ?")
+            vals.append(v)
+    if not sets:
+        conn.close()
+        return
+    vals.append(job_pk)
+    conn.execute(f"UPDATE jobs SET {', '.join(sets)}, updated_at = CURRENT_TIMESTAMP WHERE id = ?", vals)
+    conn.commit()
+    conn.close()
+
+
+def delete_job(job_pk):
+    _ensure()
+    conn = _connect()
+    conn.execute("DELETE FROM jobs WHERE id = ?", (job_pk,))
+    conn.commit()
+    conn.close()
+
+
+def list_users():
+    _ensure()
+    conn = _connect()
+    rows = conn.execute("SELECT id, username, email, role, disabled, created_at FROM users ORDER BY id").fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def set_user_role(user_id, role):
+    _ensure()
+    conn = _connect()
+    conn.execute("UPDATE users SET role = ? WHERE id = ?", (role, user_id))
+    conn.commit()
+    conn.close()
+
+
+def set_user_disabled(user_id, disabled):
+    _ensure()
+    conn = _connect()
+    conn.execute("UPDATE users SET disabled = ? WHERE id = ?", (1 if disabled else 0, user_id))
+    conn.commit()
+    conn.close()
