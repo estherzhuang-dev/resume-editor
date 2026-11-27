@@ -16,22 +16,22 @@
 
 逐条评估经历与岗位的匹配度，给出保留建议和一句话理由。
 
-## 输出格式（严格 JSON）
+## 输出格式（严格 JSON；**所有文本内容一律英文**）
 
 ```json
 {
   "items": [
     {
-      "experience": "四大审计实习，抽凭 200+，出 15 张工作底稿",
+      "experience": "Big 4 audit internship — vouched 200+ transactions across 15 working papers",
       "match": "high",
       "keep": true,
-      "reason": "审计方法论直接对应岗位的硬性技能 T16",
+      "reason": "Audit methodology maps directly to hard skill T16",
       "tag": "quantified"
     }
   ],
   "kept_count": 8,
   "dropped": [
-    {"experience": "参加过院系晚会", "reason": "与岗位无关且无量化"}
+    {"experience": "Attended a campus gala", "reason": "Irrelevant to the role and unquantified"}
   ]
 }
 ```
@@ -42,3 +42,4 @@
 - 参考 `jd_requirements`：命中硬性 / 软性 → 高；只沾边 → 低。
 - `reason` 一句话说清依据（尽量落到 B/T 编码）。
 - 宁缺毋滥：低相关、无量化、不可验证的经历建议剔除。
+- 输出内容一律英文。

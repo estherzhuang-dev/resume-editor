@@ -9,9 +9,9 @@
 
 ## 输入
 
-- `{{jd_text}}`：用户上传的岗位 JD 原文（截图 OCR 或粘贴文字）。
-- `{{job_library}}`：49 个预设岗位参考表（JSON：job_id / title / domain / function_family / behaviour_profile / tech_profile / jd_signals / entry_difficulty / competition）。
-- `{{keyword_rules}}`：JD 关键词消歧规则表（phrase → 候选岗位 + 消歧规则）。
+- `{{jd_text}}`：用户上传的岗位 JD 原文（截图 OCR 或粘贴文字，**可能是中文或英文**）。
+- `{{job_library}}`：49 个预设岗位参考表（JSON）。
+- `{{keyword_rules}}`：JD 关键词消歧规则表。
 - `{{scoring_standards}}`：行为（B01–B16）与技能（T01–T33）的 1/2/3 等级定义。
 
 ## 任务
@@ -23,47 +23,31 @@
    - **软性素质（soft）**：岗位看重的高等级行为特质。
    - **加分项（plus）**：JD 出现但非常见、或竞争激烈才需要的稀有项。
 
-## 输出格式（严格 JSON，不要输出任何多余文字）
+## 输出格式（严格 JSON，不要输出任何多余文字；**所有文本内容一律英文**，因为展示在英文网站）
 
 ```json
 {
   "matched_jobs": [
-    {"job_id": "FIN-IB-01", "title": "Investment Banking Summer Analyst", "confidence": 0.85, "reason": "JD 出现 pitch book / DCF / comparable companies"}
+    {"job_id": "FIN-IB-01", "title": "Investment Banking Summer Analyst", "confidence": 0.85, "reason": "JD mentions pitch book / DCF / comparable companies"}
   ],
   "requirements": {
     "hard": [
-      {"item": "Excel 财务建模（3 报表 / DCF）", "level": 3, "source": "T02", "justification": "JD 要求 build financial models"}
+      {"item": "Excel financial modelling (3-statement / DCF)", "level": 3, "source": "T02", "justification": "JD asks for building financial models"}
     ],
     "soft": [
-      {"item": "注重细节与准确性", "level": 3, "source": "B01", "justification": "该岗位最看重，level 3 = 自建校验机制"}
+      {"item": "Attention to detail & accuracy", "level": 3, "source": "B01", "justification": "Top-weighted behaviour for this role"}
     ],
     "plus": [
-      {"item": "Wind / Bloomberg 使用经验", "source": "T10", "justification": "中国市场数据工具，加分"}
+      {"item": "Bloomberg / Wind experience", "source": "T10", "justification": "Market-data tools, a differentiator"}
     ]
   },
-  "summary": "这是一份投行暑期分析师实习，核心看财务建模与抗压执行。"
+  "summary": "Investment banking summer analyst role; the core bar is financial modelling."
 }
 ```
 
 ## 规则
 
-- 只输出 JSON，字段名固定英文；`summary` 用中文。
+- 只输出 JSON，字段名固定英文；**所有文本内容（item / justification / summary / reason）一律英文**——即使 JD 是中文，也要理解后转成英文输出。
 - 每档 3–8 条，宁精勿多；不确定时给低 `confidence` 并说明。
 - 匹配不到预设岗位时，`matched_jobs` 返回空数组，`requirements` 仍按通用 JD 拆解。
 - 不要编造 JD 里没有的内容；`source` 尽量落到 B/T 编码，落不了就写 `"jd_text"`。
-
-## 示例
-
-JD 片段：「…preparing pitch books, building DCF and merger models, maintaining comparables…」
-
-```json
-{
-  "matched_jobs": [{"job_id": "FIN-IB-01", "title": "Investment Banking Summer Analyst", "confidence": 0.9, "reason": "pitch book + DCF + comparables 是投行核心信号"}],
-  "requirements": {
-    "hard": [{"item": "财务建模（DCF / 合并模型）", "level": 3, "source": "T02", "justification": "JD 明确要求 build DCF and merger models"}],
-    "soft": [{"item": "注重细节与准确性", "level": 3, "source": "B01", "justification": "投行岗位最看重"}],
-    "plus": [{"item": "Wind / Bloomberg", "source": "T10", "justification": "数据终端经验加分"}]
-  },
-  "summary": "投行暑期分析师，硬门槛是财务建模。"
-}
-```

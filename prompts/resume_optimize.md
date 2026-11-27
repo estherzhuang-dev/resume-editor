@@ -8,7 +8,7 @@
 
 ## 输入
 
-- `{{resume_text}}`：用户上传的简历草稿（文本或 OCR 结果）。
+- `{{resume_text}}`：用户上传的简历草稿（文本或 OCR 结果，**可能是中文或英文**）。
 - `{{jd_requirements}}`：目标岗位需求（来自 `jd_parse` 的硬性 / 软性 / 加分）。
 - `{{scoring_standards}}`：行为与技能的等级定义（判断简历写到哪个等级）。
 
@@ -17,17 +17,17 @@
 1. 对照需求，找出简历与岗位的差距。
 2. 生成「问题清单 + 现有不足 + 优化后修改稿」。
 
-## 输出格式（严格 JSON）
+## 输出格式（严格 JSON；**所有文本内容一律英文**）
 
 ```json
 {
   "issues": [
-    {"location": "实习经历第 1 条", "problem": "只写职责没写结果", "severity": "high", "fix": "补量化结果"}
+    {"location": "First internship bullet", "problem": "Describes duties but no result", "severity": "high", "fix": "Add a quantified outcome"}
   ],
-  "gaps": ["缺少财务建模相关技能描述", "教育背景未写 GPA"],
+  "gaps": ["No financial-modelling skills mentioned", "GPA missing from education"],
   "revised_resume": {
     "sections": [
-      {"title": "EDUCATION", "items": ["…（改后）"]}
+      {"title": "EDUCATION", "items": ["... (revised)"]}
     ]
   }
 }
@@ -39,3 +39,4 @@
 - 每条 `issue` 都要给 `fix`；`gaps` 是「根本没写」的硬伤。
 - `revised_resume` 是完整修改稿，不另加解释文字。
 - 基于原简历改，**不编造经历**；缺失信息在 `gaps` 里点出即可。
+- 输出内容一律英文；中文简历内容理解后转成英文修改稿。

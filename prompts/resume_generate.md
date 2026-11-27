@@ -16,15 +16,15 @@
 
 把经历按板块组装成完整简历，板块顺序和目标岗位的重点对齐。
 
-## 输出格式（严格 JSON）
+## 输出格式（严格 JSON；**所有文本内容一律英文**）
 
 ```json
 {
-  "header": {"name": "张三", "contact": "138xxxx | zhang@example.com | Shanghai"},
+  "header": {"name": "Zhang San", "contact": "138xxxx | zhang@example.com | Shanghai"},
   "sections": [
-    {"title": "EDUCATION", "items": ["金融学，XX 大学，GPA 3.7/4.0"]},
-    {"title": "PROFESSIONAL EXPERIENCE", "items": ["..." ]},
-    {"title": "SKILLS", "items": ["Excel 财务建模", "Wind"]}
+    {"title": "EDUCATION", "items": ["BSc Finance, Example University, GPA 3.7/4.0"]},
+    {"title": "PROFESSIONAL EXPERIENCE", "items": ["..."]},
+    {"title": "SKILLS", "items": ["Excel financial modelling", "Wind"]}
   ],
   "one_page": true
 }
@@ -36,3 +36,4 @@
 - 板块顺序：教育 → 实习 / 项目 → 竞赛 / 领导力 → 技能，`experience_taxonomy` 的 `resume_section_*` 决定每条归属。
 - 有实习就突出 PROFESSIONAL EXPERIENCE；无实习则突出项目 / 竞赛。
 - `one_page` 标是否一页放得下；放不下时优先压缩低相关经历。
+- 输出内容一律英文；姓名等个人信息保留用户提供的写法。

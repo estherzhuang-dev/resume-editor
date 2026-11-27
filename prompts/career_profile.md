@@ -8,7 +8,7 @@
 
 ## 输入
 
-- `{{experiences}}`：用户用大白话描述的经历（可能多段、口语化、缺数字）。
+- `{{experiences}}`：用户用大白话描述的经历（可能多段、口语化、缺数字，**可能是中文**）。
 - `{{experience_taxonomy}}`：93 类经历分类表（含「算 / 不算」、放哪个板块、要追问什么）。
 - `{{classification_rules}}`：14 条归类规则（实习 vs 项目、竞赛 vs 奖项等）。
 
@@ -16,13 +16,13 @@
 
 把大白话经历逐条归类到 `experience_taxonomy` 的类别，并抽取每类要的证据与量化指标，生成分块画像。
 
-## 输出格式（严格 JSON）
+## 输出格式（严格 JSON；**所有文本内容一律英文**，即使用户输入是中文）
 
 ```json
 {
   "profile": {
     "education": [
-      {"type": "A03", "label": "GPA 与排名", "content": "金融专业，GPA 3.7/4.0", "metric": "3.7/4.0"}
+      {"type": "A03", "label": "GPA & rank", "content": "Finance major, GPA 3.7/4.0", "metric": "3.7/4.0"}
     ],
     "internships": [],
     "competitions": [],
@@ -30,8 +30,8 @@
     "leadership": [],
     "skills": []
   },
-  "missing": ["无实习经历", "多数经历缺量化结果"],
-  "notes": ["把「帮朋友公司做市场分析」归为项目而非实习（R02）"]
+  "missing": ["No internship experience", "Most experiences lack quantified results"],
+  "notes": ["Classified the market analysis for a friend's startup as a project, not an internship (R02)"]
 }
 ```
 
@@ -41,3 +41,4 @@
 - 分不清的用 `classification_rules` 判，并把依据写进 `notes`。
 - `metric` 尽量抓数字；抓不到就留空，**不要编造**。
 - `missing` 列出画像里的明显缺口（无实习、无量化等），供后续追问。
+- 输出内容一律英文；用户写的中文大白话要理解后转成英文。
