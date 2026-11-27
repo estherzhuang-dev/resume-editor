@@ -1,5 +1,5 @@
 // Workbench: domain grid <-> role list, then hand off to workshop.html.
-// Also handles the auth state of the left panel.
+// Also handles the auth state + dashboard (stats / history / applied).
 
 const API_BASE = location.protocol === 'file:' ? 'http://localhost:8000' : '';
 
@@ -76,6 +76,7 @@ async function initAuth() {
       document.getElementById('panel-avatar').textContent = (user.username[0] || '?').toUpperCase();
       loggedOut.hidden = true;
       loggedIn.hidden = false;
+      loadDashboard();
     } else {
       localStorage.removeItem('resumeup_token');
       loggedOut.hidden = false;
@@ -86,6 +87,57 @@ async function initAuth() {
     loggedIn.hidden = true;
   }
 }
+
+/* ---------- dashboard: stats / history / applied ---------- */
+async function loadDashboard() {
+  const token = localStorage.getItem('resumeup_token');
+  const headers = { 'Authorization': `Bearer ${token}` };
+  try {
+    const [stats, resumes, apps] = await Promise.all([
+      fetch(`${API_BASE}/api/stats`, { headers }).then(r => r.ok ? r.json() : { resumes: 0, applied: 0 }),
+      fetch(`${API_BASE}/api/resumes`, { headers }).then(r => r.ok ? r.json() : []),
+      fetch(`${API_BASE}/api/applications`, { headers }).then(r => r.ok ? r.json() : []),
+    ]);
+    document.getElementById('stat-resumes').textContent = stats.resumes;
+    document.getElementById('stat-applied').textContent = stats.applied;
+    renderHistory(resumes);
+    renderApplied(apps);
+  } catch (e) { /* backend unreachable */ }
+}
+
+function renderHistory(resumes) {
+  const el = document.getElementById('history-list');
+  if (!resumes.length) {
+    el.innerHTML = '<div class="history-empty">No saved resumes yet.</div>';
+    return;
+  }
+  el.innerHTML = resumes.map(r => `
+    <div class="history-item" onclick="location.href='view.html?id=${r.id}'">
+      <div class="history-item__title">${r.title}</div>
+      <div class="history-item__meta">${r.job_title || 'Manual JD'} · ${(r.created_at || '').slice(0, 10)}</div>
+    </div>`).join('');
+}
+
+function renderApplied(apps) {
+  const el = document.getElementById('applied-list');
+  if (!apps.length) {
+    el.innerHTML = '<div class="history-empty">No applications yet.</div>';
+    return;
+  }
+  el.innerHTML = apps.map(a => `
+    <div class="history-item">
+      <div class="history-item__title">${a.job_title || 'Manual JD'}</div>
+      <div class="history-item__meta">Applied ${(a.applied_at || '').slice(0, 10)}</div>
+    </div>`).join('');
+}
+
+const appliedToggle = document.getElementById('applied-toggle');
+const appliedList = document.getElementById('applied-list');
+const appliedCard = document.getElementById('stat-applied-card');
+
+function toggleApplied() { appliedList.hidden = !appliedList.hidden; }
+appliedToggle.addEventListener('click', toggleApplied);
+appliedCard.addEventListener('click', toggleApplied);
 
 signoutBtn.addEventListener('click', () => {
   localStorage.removeItem('resumeup_token');

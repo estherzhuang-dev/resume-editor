@@ -75,6 +75,64 @@ function resumePreviewHTML(data) {
   </div>`;
 }
 
+/* ---------- shared: save + mark applied ---------- */
+let lastResult = null;
+let lastSource = null;
+
+function actionsHTML() {
+  return `
+    <div class="result-actions">
+      <button class="btn" id="save-btn">Save Resume</button>
+      <button class="btn btn--ghost btn--sm" onclick="window.print()">Print / Save as PDF</button>
+      <span class="upload-note" id="save-status"></span>
+    </div>`;
+}
+
+function bindSave(container) {
+  const btn = container.querySelector('#save-btn');
+  if (btn) btn.addEventListener('click', () => saveResume(btn));
+}
+
+async function saveResume(btn) {
+  const token = localStorage.getItem('resumeup_token');
+  if (!token) {
+    const back = 'workshop.html' + (role ? `?role=${encodeURIComponent(role.id)}` : '');
+    location.href = 'login.html?next=' + encodeURIComponent(back);
+    return;
+  }
+  const status = document.getElementById('save-status');
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  try {
+    const title = (role ? role.title : 'Resume') + ' — ' + new Date().toLocaleDateString('en-US');
+    const res = await fetch(`${API_BASE}/api/resumes`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ job_id: role ? role.id : null, title, content: lastResult, source: lastSource }),
+    });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || 'HTTP ' + res.status); }
+    const data = await res.json();
+    status.textContent = 'Saved ✓';
+    btn.textContent = 'Mark as Applied';
+    btn.onclick = () => markApplied(status, data.id);
+    btn.disabled = false;
+  } catch (e) {
+    status.textContent = 'Save failed: ' + e.message;
+    btn.disabled = false;
+  }
+}
+
+async function markApplied(status, resumeId) {
+  const token = localStorage.getItem('resumeup_token');
+  const res = await fetch(`${API_BASE}/api/applications`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+    body: JSON.stringify({ job_id: role ? role.id : null, resume_id: resumeId }),
+  });
+  if (res.ok) status.textContent = 'Saved ✓ · Marked as applied ✓';
+  else status.textContent = 'Saved ✓ · (could not mark applied)';
+}
+
 /* ---------- ① Parse JD ---------- */
 const jdInput = document.getElementById('jd-input');
 const parseBtn = document.getElementById('parse-btn');
@@ -218,9 +276,12 @@ async function generateResume() {
     });
     if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || 'HTTP ' + res.status); }
     const data = await res.json();
-    out.innerHTML = '<h4>Your resume</h4>' + resumePreviewHTML(data) + '<button class="btn btn--ghost btn--sm" style="margin-top:16px;" onclick="window.print()">Print / Save as PDF</button>';
+    lastResult = data;
+    lastSource = 'generated';
+    out.innerHTML = '<h4>Your resume</h4>' + resumePreviewHTML(data) + actionsHTML();
     out.hidden = false;
     out.scrollIntoView({ behavior: 'smooth' });
+    bindSave(out);
   } catch (e) {
     alert('Generation failed: ' + e.message);
   } finally {
@@ -248,6 +309,8 @@ async function optimizeResume() {
     });
     if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || 'HTTP ' + res.status); }
     const data = await res.json();
+    lastResult = data;
+    lastSource = 'optimized';
 
     const issues = (data.issues || []).map(i => `
       <div class="issue">
@@ -266,10 +329,11 @@ async function optimizeResume() {
       ${issues || '<p class="muted">No issues found.</p>'}
       ${gaps ? `<h4 style="margin-top:24px;">Missing from your resume</h4><ul class="gap-list">${gaps}</ul>` : ''}
       ${data.revised_resume ? '<h4 style="margin-top:24px;">Revised resume</h4>' + resumePreviewHTML(data.revised_resume) : ''}
-      <button class="btn btn--ghost btn--sm" style="margin-top:16px;" onclick="window.print()">Print / Save as PDF</button>
+      ${actionsHTML()}
     `;
     out.hidden = false;
     out.scrollIntoView({ behavior: 'smooth' });
+    bindSave(out);
   } catch (e) {
     alert('Optimization failed: ' + e.message);
   } finally {

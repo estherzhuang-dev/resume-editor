@@ -172,3 +172,76 @@ def get_user_by_id(user_id):
     row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     conn.close()
     return dict(row) if row else None
+
+
+def save_resume(user_id, job_id, title, content, source, status="completed"):
+    _ensure()
+    conn = _connect()
+    c = conn.cursor()
+    c.execute("INSERT INTO resumes (user_id, job_id, title, content, source, status) VALUES (?,?,?,?,?,?)",
+              (user_id, job_id, title, json.dumps(content, ensure_ascii=False), source, status))
+    conn.commit()
+    rid = c.lastrowid
+    conn.close()
+    return rid
+
+
+def get_resumes(user_id):
+    _ensure()
+    conn = _connect()
+    rows = conn.execute("""
+        SELECT r.id, r.title, r.source, r.status, r.created_at, j.title AS job_title
+        FROM resumes r LEFT JOIN jobs j ON r.job_id = j.job_id
+        WHERE r.user_id = ? ORDER BY r.id DESC
+    """, (user_id,)).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def get_resume(resume_id):
+    _ensure()
+    conn = _connect()
+    row = conn.execute("SELECT * FROM resumes WHERE id = ?", (resume_id,)).fetchone()
+    conn.close()
+    if not row:
+        return None
+    d = dict(row)
+    if d.get("content"):
+        try:
+            d["content"] = json.loads(d["content"])
+        except Exception:
+            pass
+    return d
+
+
+def mark_applied(user_id, job_id, resume_id):
+    _ensure()
+    conn = _connect()
+    c = conn.cursor()
+    c.execute("INSERT INTO job_applications (user_id, job_id, resume_id) VALUES (?,?,?)",
+              (user_id, job_id, resume_id))
+    conn.commit()
+    aid = c.lastrowid
+    conn.close()
+    return aid
+
+
+def get_applications(user_id):
+    _ensure()
+    conn = _connect()
+    rows = conn.execute("""
+        SELECT a.id, a.applied_at, j.title AS job_title
+        FROM job_applications a LEFT JOIN jobs j ON a.job_id = j.job_id
+        WHERE a.user_id = ? ORDER BY a.id DESC
+    """, (user_id,)).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def get_user_stats(user_id):
+    _ensure()
+    conn = _connect()
+    resumes = conn.execute("SELECT COUNT(*) FROM resumes WHERE user_id = ?", (user_id,)).fetchone()[0]
+    applied = conn.execute("SELECT COUNT(*) FROM job_applications WHERE user_id = ?", (user_id,)).fetchone()[0]
+    conn.close()
+    return {"resumes": resumes, "applied": applied}

@@ -26,8 +26,16 @@
         <div class="panel__avatar" id="panel-avatar">👤</div>
         <div class="panel__name" id="panel-username"></div>
         <div class="panel__stats">
-          <div class="stat"><span class="stat__num">0</span><span class="stat__label">Resumes</span></div>
-          <div class="stat"><span class="stat__num">0</span><span class="stat__label">Applied</span></div>
+          <div class="stat"><span class="stat__num" id="stat-resumes">0</span><span class="stat__label">Resumes</span></div>
+          <div class="stat" id="stat-applied-card"><span class="stat__num" id="stat-applied">0</span><span class="stat__label">Applied</span></div>
+        </div>
+        <div class="panel__section">
+          <div class="panel__section-title">Resumes</div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+        <div class="panel__section">
+          <div class="panel__section-title" id="applied-toggle" style="cursor:pointer;">Applied jobs ▾</div>
+          <div class="history-list" id="applied-list" hidden></div>
         </div>
         <button class="btn btn--ghost btn--sm" id="signout-btn">Sign out</button>
       </div>

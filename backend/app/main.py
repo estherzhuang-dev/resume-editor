@@ -121,6 +121,69 @@ def me(authorization: str = Header(default="")):
     return {"user_id": user["id"], "username": user["username"], "email": user["email"]}
 
 
+def current_user(authorization: str):
+    token = (authorization or "").removeprefix("Bearer ").strip()
+    uid = auth.verify_token(token) if token else None
+    if not uid:
+        raise HTTPException(status_code=401, detail="not authenticated")
+    user = db.get_user_by_id(uid)
+    if not user:
+        raise HTTPException(status_code=401, detail="user not found")
+    return user
+
+
+@app.post("/api/resumes")
+async def save_resume(request: Request, authorization: str = Header(default="")):
+    user = current_user(authorization)
+    body = await request.json()
+    content = body.get("content")
+    if not isinstance(content, (dict, list)):
+        raise HTTPException(status_code=400, detail="content must be a JSON object")
+    rid = db.save_resume(
+        user["id"],
+        body.get("job_id"),
+        str(body.get("title") or "Untitled resume"),
+        content,
+        body.get("source") or "generated",
+    )
+    return {"id": rid}
+
+
+@app.get("/api/resumes")
+def list_resumes(authorization: str = Header(default="")):
+    user = current_user(authorization)
+    return db.get_resumes(user["id"])
+
+
+@app.get("/api/resumes/{resume_id}")
+def get_resume(resume_id: int, authorization: str = Header(default="")):
+    user = current_user(authorization)
+    resume = db.get_resume(resume_id)
+    if not resume or resume["user_id"] != user["id"]:
+        raise HTTPException(status_code=404, detail="resume not found")
+    return resume
+
+
+@app.post("/api/applications")
+async def mark_applied(request: Request, authorization: str = Header(default="")):
+    user = current_user(authorization)
+    body = await request.json()
+    aid = db.mark_applied(user["id"], body.get("job_id"), body.get("resume_id"))
+    return {"id": aid}
+
+
+@app.get("/api/applications")
+def list_applications(authorization: str = Header(default="")):
+    user = current_user(authorization)
+    return db.get_applications(user["id"])
+
+
+@app.get("/api/stats")
+def stats(authorization: str = Header(default="")):
+    user = current_user(authorization)
+    return db.get_user_stats(user["id"])
+
+
 @app.post("/api/ai/{task}")
 async def run_task(task: str, request: Request):
     if task not in TASKS:
