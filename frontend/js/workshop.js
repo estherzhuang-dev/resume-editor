@@ -1,4 +1,4 @@
-// Workshop: three-function tabs + a mock "Parse JD" flow (real AI comes after backend).
+// Workshop: three-function tabs + "Parse JD" (calls backend; falls back to sample).
 
 const tabs = document.querySelectorAll('.fn-tab');
 const panels = {
@@ -11,56 +11,40 @@ const parseBtn = document.getElementById('parse-btn');
 const result = document.getElementById('result');
 const roleTitle = document.getElementById('role-title');
 
-// 选中的岗位（从工作台带过来）
+// 前端若以 file:// 打开，则指向本地后端；否则用相对路径（由后端托管时）。
+const API_BASE = location.protocol === 'file:' ? 'http://localhost:8000' : '';
+
 const params = new URLSearchParams(location.search);
 const role = JOBS.find(j => j.id === params.get('role'));
-roleTitle.textContent = role ? `${role.title}` : 'Manual JD upload';
+roleTitle.textContent = role ? role.title : 'Manual JD upload';
 
-// 示例解析结果（真实 AI 接入后替换）
+const GROUPS = [
+  { key: 'hard', label: 'Hard requirements' },
+  { key: 'soft', label: 'Soft qualities' },
+  { key: 'plus', label: 'Bonus points' },
+];
+
+// 示例结果（后端未启动时的兜底展示）
 function sampleResult() {
   return {
-    summary: role ? `This ${role.function} role is built around detail, modelling and follow-through.` : 'This role centres on detail, analysis and ownership.',
-    groups: [
-      { key: 'hard', label: 'Hard requirements', items: [
-        { text: 'Excel financial modelling (3-statement / DCF)', why: 'Core deliverable named in the JD' },
-        { text: 'Financial statement analysis', why: 'Level 3 requirement' },
-        { text: 'Attention to detail in deliverables', why: 'Most-weighted behaviour' },
-      ]},
-      { key: 'soft', label: 'Soft qualities', items: [
-        { text: 'Written communication', why: 'Client-facing output' },
-        { text: 'Ownership & follow-through', why: 'Works under tight deadlines' },
-        { text: 'Teamwork under pressure', why: 'Cross-functional handoffs' },
-      ]},
-      { key: 'plus', label: 'Bonus points', items: [
-        { text: 'Bloomberg / Wind terminal experience', why: 'Market data tooling' },
-        { text: 'Prior internship in the same function', why: 'Shorter ramp-up' },
-      ]},
-    ],
+    matched_jobs: [],
+    summary: role
+      ? `This ${role.function} role centres on detail, modelling and follow-through.`
+      : 'This role centres on detail, analysis and ownership.',
+    requirements: {
+      hard: [
+        { item: 'Excel financial modelling (3-statement / DCF)', level: 3, source: 'T02', justification: 'Core deliverable named in the JD' },
+        { item: 'Financial statement analysis', level: 3, source: 'T15', justification: 'Level 3 requirement' },
+      ],
+      soft: [
+        { item: 'Written communication', level: 3, source: 'B04', justification: 'Client-facing output' },
+        { item: 'Ownership & follow-through', level: 3, source: 'B03', justification: 'Works under tight deadlines' },
+      ],
+      plus: [
+        { item: 'Bloomberg / Wind terminal experience', source: 'T10', justification: 'Market data tooling' },
+      ],
+    },
   };
-}
-
-function renderResult() {
-  const r = sampleResult();
-  result.innerHTML = `
-    <div class="result__head">
-      <div>
-        <div class="result__title">What this role is really looking for</div>
-        <div class="muted" style="font-size:14px;margin-top:4px;">${r.summary}</div>
-      </div>
-      <span class="sample-badge">Sample output — AI integration coming</span>
-    </div>
-    ${r.groups.map(g => `
-      <div class="req-group" data-key="${g.key}">
-        <div class="req-group__title">
-          <span><span class="dot dot--${g.key}"></span>${g.label}</span>
-        </div>
-        ${g.items.map(it => cardHTML(it.text, it.why)).join('')}
-        <button class="add-btn" data-add="${g.key}">+ Add requirement</button>
-      </div>
-    `).join('')}
-    <button class="btn btn--ghost" id="regen-btn">Regenerate</button>
-  `;
-  result.hidden = false;
 }
 
 function cardHTML(text, why) {
@@ -76,21 +60,66 @@ function cardHTML(text, why) {
     </div>`;
 }
 
+function renderResult(data, isSample) {
+  const req = data.requirements || {};
+  const best = (data.matched_jobs && data.matched_jobs[0]) || null;
+  result.innerHTML = `
+    <div class="result__head">
+      <div>
+        <div class="result__title">What this role is really looking for</div>
+        ${best ? `<div class="muted" style="font-size:13px;margin-top:4px;">Best match: ${best.title} (${Math.round((best.confidence || 0) * 100)}%)</div>` : ''}
+        ${data.summary ? `<div class="muted" style="font-size:14px;margin-top:4px;">${data.summary}</div>` : ''}
+      </div>
+      ${isSample ? '<span class="sample-badge">Sample — start the backend for real AI</span>' : ''}
+    </div>
+    ${GROUPS.map(g => {
+      const items = req[g.key] || [];
+      return `<div class="req-group" data-key="${g.key}">
+        <div class="req-group__title"><span><span class="dot dot--${g.key}"></span>${g.label}</span></div>
+        ${items.map(it => cardHTML(it.item || it.text || '', it.justification || it.why || '')).join('')}
+        <button class="add-btn" data-add="${g.key}">+ Add requirement</button>
+      </div>`;
+    }).join('')}
+    <button class="btn btn--ghost" id="regen-btn">Regenerate</button>
+  `;
+  result.hidden = false;
+}
+
+async function parseJD() {
+  const text = jdInput.value.trim();
+  if (!text) { jdInput.focus(); return; }
+  parseBtn.disabled = true;
+  parseBtn.textContent = 'Parsing…';
+  try {
+    const res = await fetch(`${API_BASE}/api/ai/jd_parse`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jd_text: text }),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    renderResult(data, false);
+  } catch (e) {
+    renderResult(sampleResult(), true); // 后端未启动 → 展示示例
+  } finally {
+    parseBtn.disabled = false;
+    parseBtn.textContent = 'Parse JD';
+  }
+}
+
 function switchFn(name) {
   tabs.forEach(t => t.classList.toggle('is-active', t.dataset.fn === name));
   Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== name; });
 }
 
 tabs.forEach(t => t.addEventListener('click', () => switchFn(t.dataset.fn)));
-
-parseBtn.addEventListener('click', () => {
-  if (!jdInput.value.trim()) { jdInput.focus(); return; }
-  renderResult();
-});
+parseBtn.addEventListener('click', parseJD);
 
 result.addEventListener('click', e => {
   if (e.target.closest('[data-del]')) {
     e.target.closest('.req-card').remove();
+    return;
   }
   const add = e.target.closest('[data-add]');
   if (add) {
@@ -98,6 +127,7 @@ result.addEventListener('click', e => {
     const holder = document.createElement('div');
     holder.innerHTML = cardHTML('New requirement', 'Add your reasoning');
     group.insertBefore(holder.firstElementChild, add);
+    return;
   }
-  if (e.target.closest('#regen-btn')) renderResult();
+  if (e.target.closest('#regen-btn')) parseJD();
 });
