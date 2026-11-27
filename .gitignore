@@ -24,3 +24,7 @@ Thumbs.db
 
 # 日志
 *.log
+
+# natapp 客户端（含 authtoken，不提交）
+backend/natapp.exe
+backend/run_natapp.bat
