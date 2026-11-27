@@ -383,3 +383,41 @@ bindUpload('opt-jd-upload', 'opt-jd-status', 'opt-jd');
     }
   });
 })();
+
+// 「预填表」：把大框里的一整段经历，自动分类填进下面各板块
+document.getElementById('prefill-btn').addEventListener('click', prefill);
+
+async function prefill() {
+  const blob = document.getElementById('dump-input').value.trim();
+  if (!blob) { document.getElementById('dump-input').focus(); return; }
+  const btn = document.getElementById('prefill-btn');
+  const status = document.getElementById('prefill-status');
+  btn.disabled = true;
+  btn.textContent = 'Classifying…';
+  status.textContent = '';
+  try {
+    const res = await fetch(`${API_BASE}/api/ai/classify_experiences`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ experiences: blob }),
+    });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || 'HTTP ' + res.status); }
+    const data = await res.json();
+    const sections = data.sections || {};
+    let filled = 0;
+    EXP_SECTIONS.forEach(s => {
+      const items = sections[s.key] || [];
+      if (!items.length) return;
+      const ta = document.querySelector(`textarea[data-exp="${s.key}"]`);
+      if (!ta) return;
+      ta.value = ta.value.trim() ? ta.value + '\n' + items.join('\n') : items.join('\n');
+      filled++;
+    });
+    status.textContent = filled ? `✓ Filled ${filled} sections` : 'No experiences recognized';
+  } catch (e) {
+    status.textContent = 'Failed: ' + e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Pre-fill';
+  }
+}

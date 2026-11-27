@@ -58,7 +58,14 @@
       <div class="card" style="margin-bottom:20px;">
         <h3>Your experiences</h3>
         <p class="sub">Write in plain words (Chinese or English) — we'll turn them into a resume.</p>
-        <div class="upload-row" style="margin-bottom:12px;">
+
+        <textarea class="jd-input" id="dump-input" placeholder="Too lazy to fill each section? Paste ALL your experiences here in one go, then click “Pre-fill” — we'll sort them into the sections below for you."></textarea>
+        <div class="parse-actions">
+          <button class="btn btn--sm" id="prefill-btn">Pre-fill</button>
+          <span class="upload-note" id="prefill-status"></span>
+        </div>
+
+        <div class="upload-row" style="margin:16px 0 12px;">
           <button class="btn btn--ghost btn--sm" id="exp-upload">Upload screenshot</button>
           <span class="upload-note" id="exp-upload-status"></span>
         </div>

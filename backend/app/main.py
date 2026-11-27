@@ -29,6 +29,7 @@ SYSTEM = (
 TASKS = {
     "jd_parse": {"prompt": "jd_parse", "inputs": ["jd_text"], "knowledge": ["job_library", "keyword_rules", "scoring_standards"]},
     "career_profile": {"prompt": "career_profile", "inputs": ["experiences"], "knowledge": ["experience_taxonomy", "classification_rules"]},
+    "classify_experiences": {"prompt": "classify_experiences", "inputs": ["experiences"], "knowledge": ["experience_taxonomy", "classification_rules"]},
     "experience_filter": {"prompt": "experience_filter", "inputs": ["profile", "jd_requirements"], "knowledge": ["scoring_standards"]},
     "experience_polish": {"prompt": "experience_polish", "inputs": ["experience", "company_requirements"], "knowledge": ["scoring_standards"]},
     "resume_generate": {"prompt": "resume_generate", "inputs": ["selected_experiences", "jd_requirements"], "knowledge": ["experience_taxonomy"]},
