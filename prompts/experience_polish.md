@@ -11,6 +11,7 @@
 - `{{experience}}`：单条经历（大白话，**可能是中文**）。
 - `{{company_requirements}}`：目标岗位的需求（来自 `jd_parse` 的硬性 / 软性）。
 - `{{scoring_standards}}`：行为与技能的等级定义（`how_to_prove` 指导怎么写出证明）。
+- `{{writing_guide}}`：简历写作规范与范例（动词、归属、量化）。
 
 ## 任务
 
@@ -36,4 +37,5 @@
 - 遵循 `scoring_standards.how_to_prove`：尽量带数量、结果、技能。
 - 不夸大、不编造数字；原始经历没有的结果不要硬加。
 - `skills_highlighted` 标注这条经历覆盖到的 B/T 编码；`notes` 用英文。
+- 严格遵循上面写作规范：动词匹配归属（协助用 Supported，确有其事才用 Led）、量化、一条 20–35 词、不编造。
 - 输入是中文大白话时，理解后转成英文 bullet 输出。

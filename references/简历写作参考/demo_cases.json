@@ -1,0 +1,573 @@
+{
+  "data_type": "synthetic_demo",
+  "description": "One fictional student profile evaluated against eight illustrative job descriptions.",
+  "candidate_experiences": [
+    {
+      "id": "P-EQUITY",
+      "title": "Equity Valuation Coursework",
+      "experience_type": "project",
+      "raw_draft": "课上估值做了饮料公司。我先翻了几家饮料公司的年报了解行业，再用目标公司各渠道数据估收入。Excel做了DCF，还写了一页报告给同组的人。",
+      "skill_ids": [
+        "market_research",
+        "financial_modeling",
+        "valuation",
+        "research_writing"
+      ],
+      "tools": [
+        "Excel"
+      ],
+      "candidate_facts": [
+        {
+          "id": "P-EQUITY-F1",
+          "text": "Reviewed peer filings for a beverage industry overview and forecast the target company’s revenue by channel in a coursework valuation."
+        },
+        {
+          "id": "P-EQUITY-F2",
+          "text": "Built a DCF model in Excel and wrote a one-page research brief for the team."
+        }
+      ],
+      "skill_tools": {
+        "financial_modeling": [
+          "Excel"
+        ],
+        "valuation": [
+          "Excel"
+        ]
+      }
+    },
+    {
+      "id": "P-GROWTH",
+      "title": "Debate Society Publicity",
+      "experience_type": "campus",
+      "raw_draft": "辩论赛宣传有两种封面，同一周随机分成两组展示。我记了每组展示和点击，还写了三篇招新推文。",
+      "skill_ids": [
+        "campaign_management",
+        "experiment_design",
+        "kpi_tracking",
+        "content_creation"
+      ],
+      "tools": [],
+      "candidate_facts": [
+        {
+          "id": "P-GROWTH-F1",
+          "text": "For the same week's promotion of a campus debate event, randomly split the audience between two cover designs and recorded each group's impressions and clicks."
+        },
+        {
+          "id": "P-GROWTH-F2",
+          "text": "Wrote three recruitment posts for the debate society."
+        }
+      ],
+      "skill_tools": {}
+    },
+    {
+      "id": "P-FIN",
+      "title": "Volunteer Finance Committee",
+      "experience_type": "campus",
+      "raw_draft": "社团财务。我在Excel里把报销单对好发票，每个月给财务组出预算和实际花了多少的表。",
+      "skill_ids": [
+        "reconciliation",
+        "financial_reporting",
+        "forecasting"
+      ],
+      "tools": [
+        "Excel"
+      ],
+      "candidate_facts": [
+        {
+          "id": "P-FIN-F1",
+          "text": "Reconciled volunteer club expense claims against invoices in Excel."
+        },
+        {
+          "id": "P-FIN-F2",
+          "text": "Prepared monthly budget-to-actual reports for the club finance committee."
+        }
+      ],
+      "skill_tools": {
+        "reconciliation": [
+          "Excel"
+        ],
+        "financial_reporting": [
+          "Excel"
+        ],
+        "forecasting": [
+          "Excel"
+        ]
+      }
+    },
+    {
+      "id": "P-DATA",
+      "title": "Campus Shop Dashboard",
+      "experience_type": "project",
+      "raw_draft": "我用SQL把校园商店订单和商品表接一起，清掉重复订单，用Tableau做了分品类销售看板。",
+      "skill_ids": [
+        "data_querying",
+        "data_cleaning",
+        "dashboarding",
+        "kpi_tracking"
+      ],
+      "tools": [
+        "SQL",
+        "Tableau"
+      ],
+      "candidate_facts": [
+        {
+          "id": "P-DATA-F1",
+          "text": "Joined campus shop order and product tables with SQL and removed duplicate order records."
+        },
+        {
+          "id": "P-DATA-F2",
+          "text": "Built a Tableau dashboard displaying sales by product category."
+        }
+      ],
+      "skill_tools": {
+        "data_querying": [
+          "SQL"
+        ],
+        "dashboarding": [
+          "Tableau"
+        ],
+        "kpi_tracking": [
+          "Tableau"
+        ]
+      }
+    },
+    {
+      "id": "P-AUDIT",
+      "title": "Audit Case Team",
+      "experience_type": "competition",
+      "raw_draft": "审计比赛里我抽了30张采购单，把发票、收货记录能不能对起来查一下，把不一致的记录放进测试表。",
+      "skill_ids": [
+        "audit_testing",
+        "reconciliation",
+        "internal_controls"
+      ],
+      "tools": [
+        "Excel"
+      ],
+      "candidate_facts": [
+        {
+          "id": "P-AUDIT-F1",
+          "text": "Selected 30 procurement transactions in an audit case competition."
+        },
+        {
+          "id": "P-AUDIT-F2",
+          "text": "Checked invoices against receiving records and documented exceptions in an Excel testing sheet."
+        }
+      ],
+      "skill_tools": {
+        "audit_testing": [
+          "Excel"
+        ]
+      }
+    },
+    {
+      "id": "P-CONSULTING",
+      "title": "Campus Café Case",
+      "experience_type": "competition",
+      "raw_draft": "案例赛我跟两个组员访谈了12个同学，找了三家咖啡店的价，把调查和建议写进方案。",
+      "skill_ids": [
+        "market_research",
+        "competitive_analysis",
+        "customer_insights",
+        "research_writing"
+      ],
+      "tools": [],
+      "candidate_facts": [
+        {
+          "id": "P-CONSULTING-F1",
+          "text": "Worked with two teammates to interview 12 students about on-campus café preferences."
+        },
+        {
+          "id": "P-CONSULTING-F2",
+          "text": "Compared prices at three cafés and incorporated the findings into the team's case recommendations."
+        }
+      ],
+      "skill_tools": {}
+    },
+    {
+      "id": "P-OPS",
+      "title": "Orientation Workshop Registration",
+      "experience_type": "campus",
+      "raw_draft": "迎新分享会很多人填了一半就没报完。我查了从浏览到提交的数据，问了几个同学，把报名字段要求提出来。",
+      "skill_ids": [
+        "funnel_analysis",
+        "product_requirements",
+        "customer_insights",
+        "project_coordination"
+      ],
+      "tools": [],
+      "candidate_facts": [
+        {
+          "id": "P-OPS-F1",
+          "text": "Reviewed page views and completed registrations for orientation workshops."
+        },
+        {
+          "id": "P-OPS-F2",
+          "text": "Asked students about the sign-up process and documented recommended changes to form fields."
+        }
+      ],
+      "skill_tools": {}
+    },
+    {
+      "id": "P-SPONSOR",
+      "title": "Student Society Partnerships",
+      "experience_type": "campus",
+      "raw_draft": "给社团找商家赞助，我联系了5家店，发了合作提案，其中两家同意给活动提供奖品。",
+      "skill_ids": [
+        "sales_outreach",
+        "partnerships"
+      ],
+      "tools": [],
+      "candidate_facts": [
+        {
+          "id": "P-SPONSOR-F1",
+          "text": "Contacted five local merchants with sponsorship proposals for a student event."
+        },
+        {
+          "id": "P-SPONSOR-F2",
+          "text": "Two merchants agreed to provide prizes."
+        }
+      ],
+      "skill_tools": {}
+    }
+  ],
+  "cases": [
+    {
+      "id": "EQUITY",
+      "role_family_id": "investment_research",
+      "jd_title": "Equity Research Intern",
+      "jd_text_en": "Conduct industry research, build DCF valuations in Excel, and write research updates.",
+      "requirements": [
+        {
+          "id": "ER1",
+          "skill_id": "market_research",
+          "priority": "responsibility",
+          "raw_text": "Conduct industry research"
+        },
+        {
+          "id": "ER2",
+          "skill_id": "valuation",
+          "priority": "required",
+          "raw_text": "build DCF valuations in Excel",
+          "tool": "Excel"
+        },
+        {
+          "id": "ER3",
+          "skill_id": "research_writing",
+          "priority": "responsibility",
+          "raw_text": "write research updates"
+        }
+      ],
+      "expected_top_experience_id": "P-EQUITY",
+      "expected_required_gap_ids": [],
+      "example_rewrites": [
+        {
+          "experience_id": "P-EQUITY",
+          "candidate_fact_ids": [
+            "P-EQUITY-F1",
+            "P-EQUITY-F2"
+          ],
+          "text_en": "Built an Excel DCF model for a beverage company using channel-level revenue forecasts and summarized the valuation in a one-page coursework research brief."
+        }
+      ]
+    },
+    {
+      "id": "GROWTH",
+      "role_family_id": "marketing",
+      "jd_title": "Growth Marketing Intern",
+      "jd_text_en": "Plan social campaigns, A/B-test creative, track click-through performance, and write promotional copy.",
+      "requirements": [
+        {
+          "id": "GR1",
+          "skill_id": "campaign_management",
+          "priority": "responsibility",
+          "raw_text": "Plan social campaigns"
+        },
+        {
+          "id": "GR2",
+          "skill_id": "experiment_design",
+          "priority": "required",
+          "raw_text": "A/B-test creative"
+        },
+        {
+          "id": "GR3",
+          "skill_id": "kpi_tracking",
+          "priority": "responsibility",
+          "raw_text": "track click-through performance"
+        },
+        {
+          "id": "GR4",
+          "skill_id": "content_creation",
+          "priority": "responsibility",
+          "raw_text": "write promotional copy"
+        }
+      ],
+      "expected_top_experience_id": "P-GROWTH",
+      "expected_required_gap_ids": [],
+      "example_rewrites": [
+        {
+          "experience_id": "P-GROWTH",
+          "candidate_fact_ids": [
+            "P-GROWTH-F1"
+          ],
+          "text_en": "Ran a split test of two cover designs for a campus debate campaign and tracked impressions and clicks by group."
+        },
+        {
+          "experience_id": "P-GROWTH",
+          "candidate_fact_ids": [
+            "P-GROWTH-F2"
+          ],
+          "text_en": "Wrote three recruitment posts for the campus debate society."
+        }
+      ]
+    },
+    {
+      "id": "FPNA",
+      "role_family_id": "corporate_finance",
+      "jd_title": "FP&A Intern",
+      "jd_text_en": "Reconcile financial records in Excel and prepare budget-to-actual reports. ERP reporting experience is required.",
+      "requirements": [
+        {
+          "id": "FP1",
+          "skill_id": "reconciliation",
+          "priority": "required",
+          "raw_text": "Reconcile financial records in Excel",
+          "tool": "Excel"
+        },
+        {
+          "id": "FP2",
+          "skill_id": "forecasting",
+          "priority": "responsibility",
+          "raw_text": "prepare budget-to-actual reports"
+        },
+        {
+          "id": "FP3",
+          "skill_id": "financial_reporting",
+          "priority": "required",
+          "raw_text": "ERP reporting experience is required",
+          "tool": "ERP"
+        }
+      ],
+      "expected_top_experience_id": "P-FIN",
+      "expected_required_gap_ids": [
+        "FP3"
+      ],
+      "example_rewrites": [
+        {
+          "experience_id": "P-FIN",
+          "candidate_fact_ids": [
+            "P-FIN-F1",
+            "P-FIN-F2"
+          ],
+          "text_en": "Reconciled volunteer club expense claims against invoices in Excel and prepared monthly budget-to-actual reports for the finance committee."
+        }
+      ]
+    },
+    {
+      "id": "BI",
+      "role_family_id": "data",
+      "jd_title": "BI Analyst Intern",
+      "jd_text_en": "SQL querying and Power BI dashboard development are required. Clean reporting data and track sales KPIs.",
+      "requirements": [
+        {
+          "id": "BI1",
+          "skill_id": "data_querying",
+          "priority": "required",
+          "raw_text": "SQL querying",
+          "tool": "SQL"
+        },
+        {
+          "id": "BI2",
+          "skill_id": "dashboarding",
+          "priority": "required",
+          "raw_text": "Power BI dashboard development",
+          "tool": "Power BI"
+        },
+        {
+          "id": "BI3",
+          "skill_id": "data_cleaning",
+          "priority": "responsibility",
+          "raw_text": "Clean reporting data"
+        },
+        {
+          "id": "BI4",
+          "skill_id": "kpi_tracking",
+          "priority": "responsibility",
+          "raw_text": "track sales KPIs"
+        }
+      ],
+      "expected_top_experience_id": "P-DATA",
+      "expected_required_gap_ids": [
+        "BI2"
+      ],
+      "example_rewrites": [
+        {
+          "experience_id": "P-DATA",
+          "candidate_fact_ids": [
+            "P-DATA-F1",
+            "P-DATA-F2"
+          ],
+          "text_en": "Joined campus store order and product data in SQL, removed duplicate transactions, and built a Tableau dashboard to track sales by category."
+        }
+      ]
+    },
+    {
+      "id": "AUDIT",
+      "role_family_id": "audit_accounting",
+      "jd_title": "Audit Intern",
+      "jd_text_en": "Perform transaction testing and record exceptions. Experience reconciling source documents is required. Support internal control reviews.",
+      "requirements": [
+        {
+          "id": "AU1",
+          "skill_id": "audit_testing",
+          "priority": "responsibility",
+          "raw_text": "Perform transaction testing and record exceptions"
+        },
+        {
+          "id": "AU2",
+          "skill_id": "reconciliation",
+          "priority": "required",
+          "raw_text": "reconciling source documents"
+        },
+        {
+          "id": "AU3",
+          "skill_id": "internal_controls",
+          "priority": "responsibility",
+          "raw_text": "Support internal control reviews"
+        }
+      ],
+      "expected_top_experience_id": "P-AUDIT",
+      "expected_required_gap_ids": [],
+      "example_rewrites": [
+        {
+          "experience_id": "P-AUDIT",
+          "candidate_fact_ids": [
+            "P-AUDIT-F1",
+            "P-AUDIT-F2"
+          ],
+          "text_en": "Tested 30 procurement transactions in an audit case competition by matching invoices to receiving records and documenting exceptions in Excel."
+        }
+      ]
+    },
+    {
+      "id": "STRATEGY",
+      "role_family_id": "consulting",
+      "jd_title": "Strategy Consulting Intern",
+      "jd_text_en": "Interview users, benchmark competitors, and write concise recommendations based on market research.",
+      "requirements": [
+        {
+          "id": "CO1",
+          "skill_id": "customer_insights",
+          "priority": "responsibility",
+          "raw_text": "Interview users"
+        },
+        {
+          "id": "CO2",
+          "skill_id": "competitive_analysis",
+          "priority": "required",
+          "raw_text": "benchmark competitors"
+        },
+        {
+          "id": "CO3",
+          "skill_id": "research_writing",
+          "priority": "responsibility",
+          "raw_text": "write concise recommendations"
+        },
+        {
+          "id": "CO4",
+          "skill_id": "market_research",
+          "priority": "responsibility",
+          "raw_text": "market research"
+        }
+      ],
+      "expected_top_experience_id": "P-CONSULTING",
+      "expected_required_gap_ids": [],
+      "example_rewrites": [
+        {
+          "experience_id": "P-CONSULTING",
+          "candidate_fact_ids": [
+            "P-CONSULTING-F1",
+            "P-CONSULTING-F2"
+          ],
+          "text_en": "Partnered with two teammates to interview 12 students and benchmark prices at three cafés, incorporating findings into a campus café case recommendation."
+        }
+      ]
+    },
+    {
+      "id": "PRODUCT",
+      "role_family_id": "product_operations",
+      "jd_title": "Product Operations Intern",
+      "jd_text_en": "Diagnose funnel drop-off, gather user feedback, and translate findings into feature requirements.",
+      "requirements": [
+        {
+          "id": "PO1",
+          "skill_id": "funnel_analysis",
+          "priority": "required",
+          "raw_text": "Diagnose funnel drop-off"
+        },
+        {
+          "id": "PO2",
+          "skill_id": "customer_insights",
+          "priority": "responsibility",
+          "raw_text": "gather user feedback"
+        },
+        {
+          "id": "PO3",
+          "skill_id": "product_requirements",
+          "priority": "responsibility",
+          "raw_text": "translate findings into feature requirements"
+        }
+      ],
+      "expected_top_experience_id": "P-OPS",
+      "expected_required_gap_ids": [],
+      "example_rewrites": [
+        {
+          "experience_id": "P-OPS",
+          "candidate_fact_ids": [
+            "P-OPS-F1",
+            "P-OPS-F2"
+          ],
+          "text_en": "Reviewed page views and completion counts for workshop registration, gathered student feedback, and documented recommended changes to the sign-up form."
+        }
+      ]
+    },
+    {
+      "id": "BD",
+      "role_family_id": "sales_bd",
+      "jd_title": "Business Development Intern",
+      "jd_text_en": "Identify and contact prospective partners, prepare partnership proposals, and respond to client requests.",
+      "requirements": [
+        {
+          "id": "BD1",
+          "skill_id": "sales_outreach",
+          "priority": "required",
+          "raw_text": "Identify and contact prospective partners"
+        },
+        {
+          "id": "BD2",
+          "skill_id": "partnerships",
+          "priority": "responsibility",
+          "raw_text": "prepare partnership proposals"
+        },
+        {
+          "id": "BD3",
+          "skill_id": "client_service",
+          "priority": "responsibility",
+          "raw_text": "respond to client requests"
+        }
+      ],
+      "expected_top_experience_id": "P-SPONSOR",
+      "expected_required_gap_ids": [],
+      "example_rewrites": [
+        {
+          "experience_id": "P-SPONSOR",
+          "candidate_fact_ids": [
+            "P-SPONSOR-F1",
+            "P-SPONSOR-F2"
+          ],
+          "text_en": "Contacted five local merchants with campus event proposals and secured prizes from two sponsors."
+        }
+      ]
+    }
+  ]
+}

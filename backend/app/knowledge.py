@@ -46,6 +46,8 @@ def get_knowledge(key: str) -> str:
         val = json.dumps(_load_csv("04_Classification_Rules.csv"), ensure_ascii=False)
     elif key == "keyword_rules":
         val = json.dumps(_load_csv("05_Keyword_Rules.csv"), ensure_ascii=False)
+    elif key == "writing_guide":
+        val = (PROMPTS_DIR / "_writing_guide.md").read_text(encoding="utf-8")
     else:
         val = "[]"
 

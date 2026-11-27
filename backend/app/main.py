@@ -31,9 +31,9 @@ TASKS = {
     "career_profile": {"prompt": "career_profile", "inputs": ["experiences"], "knowledge": ["experience_taxonomy", "classification_rules"]},
     "classify_experiences": {"prompt": "classify_experiences", "inputs": ["experiences"], "knowledge": ["experience_taxonomy", "classification_rules"]},
     "experience_filter": {"prompt": "experience_filter", "inputs": ["profile", "jd_requirements"], "knowledge": ["scoring_standards"]},
-    "experience_polish": {"prompt": "experience_polish", "inputs": ["experience", "company_requirements"], "knowledge": ["scoring_standards"]},
-    "resume_generate": {"prompt": "resume_generate", "inputs": ["selected_experiences", "jd_requirements"], "knowledge": ["experience_taxonomy"]},
-    "resume_optimize": {"prompt": "resume_optimize", "inputs": ["resume_text", "jd_requirements"], "knowledge": ["scoring_standards"]},
+    "experience_polish": {"prompt": "experience_polish", "inputs": ["experience", "company_requirements"], "knowledge": ["scoring_standards", "writing_guide"]},
+    "resume_generate": {"prompt": "resume_generate", "inputs": ["selected_experiences", "jd_requirements"], "knowledge": ["experience_taxonomy", "writing_guide"]},
+    "resume_optimize": {"prompt": "resume_optimize", "inputs": ["resume_text", "jd_requirements"], "knowledge": ["scoring_standards", "writing_guide"]},
 }
 
 
