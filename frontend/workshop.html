@@ -37,7 +37,7 @@
       <textarea class="jd-input" id="jd-input" placeholder="Paste the job description here…"></textarea>
       <div class="parse-actions">
         <button class="btn" id="parse-btn">Parse JD</button>
-        <button class="btn btn--ghost btn--sm" id="jd-upload-btn">Upload JD (PDF)</button>
+        <button class="btn btn--ghost btn--sm" id="jd-upload-btn">Upload JD (PDF / image)</button>
         <span class="upload-note" id="jd-upload-status"></span>
       </div>
       <div class="result" id="result" hidden></div>
@@ -50,7 +50,7 @@
         <p class="sub">Paste the JD, or upload it as a PDF.</p>
         <textarea class="jd-input" id="gen-jd" placeholder="Paste the job description here…"></textarea>
         <div class="parse-actions">
-          <button class="btn btn--ghost btn--sm" id="gen-jd-upload">Upload JD (PDF)</button>
+          <button class="btn btn--ghost btn--sm" id="gen-jd-upload">Upload JD (PDF / image)</button>
           <span class="upload-note" id="gen-jd-status"></span>
         </div>
       </div>
@@ -58,6 +58,10 @@
       <div class="card" style="margin-bottom:20px;">
         <h3>Your experiences</h3>
         <p class="sub">Write in plain words (Chinese or English) — we'll turn them into a resume.</p>
+        <div class="upload-row" style="margin-bottom:12px;">
+          <button class="btn btn--ghost btn--sm" id="exp-upload">Upload screenshot</button>
+          <span class="upload-note" id="exp-upload-status"></span>
+        </div>
         <div id="exp-sections"></div>
       </div>
 
@@ -72,7 +76,7 @@
           <h3>Your resume</h3>
           <p class="sub">Upload the PDF, or paste the text.</p>
           <div class="upload-row">
-            <button class="btn btn--ghost btn--sm" id="opt-resume-upload">Upload Resume (PDF)</button>
+            <button class="btn btn--ghost btn--sm" id="opt-resume-upload">Upload Resume (PDF / image)</button>
             <span class="upload-note" id="opt-resume-status"></span>
           </div>
           <textarea class="jd-input" id="opt-resume" placeholder="Your current resume text…"></textarea>
@@ -81,7 +85,7 @@
           <h3>Target role (JD)</h3>
           <p class="sub">Paste or upload the JD.</p>
           <div class="upload-row">
-            <button class="btn btn--ghost btn--sm" id="opt-jd-upload">Upload JD (PDF)</button>
+            <button class="btn btn--ghost btn--sm" id="opt-jd-upload">Upload JD (PDF / image)</button>
             <span class="upload-note" id="opt-jd-status"></span>
           </div>
           <textarea class="jd-input" id="opt-jd" placeholder="Paste the job description here…"></textarea>

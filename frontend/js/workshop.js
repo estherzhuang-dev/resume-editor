@@ -26,7 +26,7 @@ function bindUpload(btnId, statusId, textareaId) {
   const ta = document.getElementById(textareaId);
   const input = document.createElement('input');
   input.type = 'file';
-  input.accept = '.pdf,.txt,.md';
+  input.accept = '.pdf,.txt,.md,.png,.jpg,.jpeg,.webp,.bmp';
   input.style.display = 'none';
   document.body.appendChild(input);
 
@@ -236,6 +236,7 @@ const EXP_SECTIONS = [
   { key: 'Competitions', label: 'Competitions & Awards', hint: 'Which competition / award, your part, the scale and result', placeholder: 'e.g. business case competition, regional top 3 out of 40 teams' },
   { key: 'Leadership', label: 'Leadership & Activities', hint: 'What you led or organized, how many people, and what changed', placeholder: 'e.g. publicity minister of student union, organized 3 events of ~200 people each' },
   { key: 'Skills', label: 'Skills & Certifications', hint: 'Tools and languages you actually use, certifications with level', placeholder: 'e.g. Excel (VLOOKUP, pivot tables), Python, CPA / ACCA in progress' },
+  { key: 'Other', label: 'Other / Everything else', hint: 'Anything that doesn\'t fit above — upload a screenshot and the text appears here', placeholder: 'e.g. other experiences, awards, volunteer work…' },
 ];
 
 function renderExpSections() {
@@ -350,3 +351,35 @@ bindUpload('jd-upload-btn', 'jd-upload-status', 'jd-input');
 bindUpload('gen-jd-upload', 'gen-jd-status', 'gen-jd');
 bindUpload('opt-resume-upload', 'opt-resume-status', 'opt-resume');
 bindUpload('opt-jd-upload', 'opt-jd-status', 'opt-jd');
+
+// 经历截图上传 → OCR 后填到 "Other" 板块
+(function () {
+  const btn = document.getElementById('exp-upload');
+  const status = document.getElementById('exp-upload-status');
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.png,.jpg,.jpeg,.webp,.bmp,.pdf';
+  input.style.display = 'none';
+  document.body.appendChild(input);
+  btn.addEventListener('click', () => input.click());
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    btn.disabled = true; status.textContent = 'Uploading…';
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch(`${API_BASE}/api/upload/extract`, { method: 'POST', body: fd });
+      if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || 'HTTP ' + res.status); }
+      const data = await res.json();
+      const ta = document.querySelector('textarea[data-exp="Other"]');
+      if (ta) ta.value = (ta.value ? ta.value + '\n' : '') + data.text;
+      status.textContent = `Loaded: ${file.name}`;
+    } catch (e) {
+      alert('Upload failed: ' + e.message);
+      status.textContent = '';
+    } finally {
+      btn.disabled = false; input.value = '';
+    }
+  });
+})();

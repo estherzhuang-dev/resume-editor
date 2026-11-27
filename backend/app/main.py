@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pypdf import PdfReader
 
-from . import ai_client, knowledge, db, auth
+from . import ai_client, knowledge, db, auth, ocr
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FRONTEND_DIR = ROOT / "frontend"
@@ -342,9 +342,12 @@ async def optimize_resume(request: Request):
     return run_single("resume_optimize", {"resume_text": resume_text, "jd_requirements": jd_req})
 
 
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
+
+
 @app.post("/api/upload/extract")
 async def upload_extract(file: UploadFile = File(...)):
-    """上传 PDF / TXT，提取纯文本返回（JD、简历都走这里）。"""
+    """上传 PDF / TXT / 图片，提取纯文本返回（JD、经历、简历都走这里）。"""
     filename = (file.filename or "").lower()
     content = await file.read()
     if filename.endswith(".pdf"):
@@ -355,8 +358,13 @@ async def upload_extract(file: UploadFile = File(...)):
             raise HTTPException(status_code=400, detail=f"Could not read PDF: {e}")
     elif filename.endswith((".txt", ".md")):
         text = content.decode("utf-8", errors="replace")
+    elif any(filename.endswith(e) for e in IMAGE_EXTS):
+        try:
+            text = ocr.image_to_text(content)
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"OCR failed: {e}")
     else:
-        raise HTTPException(status_code=400, detail="Only PDF or TXT files are supported")
+        raise HTTPException(status_code=400, detail="Only PDF, TXT, or image files are supported")
     return {"text": text.strip(), "filename": file.filename}
 
 

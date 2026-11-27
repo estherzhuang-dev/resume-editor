@@ -6,3 +6,4 @@ openai
 sqlalchemy
 python-multipart
 pypdf
+rapidocr-onnxruntime
