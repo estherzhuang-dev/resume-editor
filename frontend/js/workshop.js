@@ -1,4 +1,10 @@
-// Workshop: three-function tabs + "Parse JD" (calls backend; falls back to sample).
+// ResumeUp workshop — three functions wired to the backend.
+
+const API_BASE = location.protocol === 'file:' ? 'http://localhost:8000' : '';
+
+const params = new URLSearchParams(location.search);
+const role = JOBS.find(j => j.id === params.get('role'));
+document.getElementById('role-title').textContent = role ? role.title : 'Manual JD upload';
 
 const tabs = document.querySelectorAll('.fn-tab');
 const panels = {
@@ -6,17 +12,73 @@ const panels = {
   generate: document.getElementById('panel-generate'),
   optimize: document.getElementById('panel-optimize'),
 };
+
+function switchFn(name) {
+  tabs.forEach(t => t.classList.toggle('is-active', t.dataset.fn === name));
+  Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== name; });
+}
+tabs.forEach(t => t.addEventListener('click', () => switchFn(t.dataset.fn)));
+
+/* ---------- shared: file upload → extract text ---------- */
+function bindUpload(btnId, statusId, textareaId) {
+  const btn = document.getElementById(btnId);
+  const status = document.getElementById(statusId);
+  const ta = document.getElementById(textareaId);
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.pdf,.txt,.md';
+  input.style.display = 'none';
+  document.body.appendChild(input);
+
+  btn.addEventListener('click', () => input.click());
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    btn.disabled = true;
+    status.textContent = 'Uploading…';
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch(`${API_BASE}/api/upload/extract`, { method: 'POST', body: fd });
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail || 'HTTP ' + res.status);
+      }
+      const data = await res.json();
+      ta.value = data.text;
+      status.textContent = `Loaded: ${file.name}`;
+    } catch (e) {
+      alert('Upload failed: ' + e.message);
+      status.textContent = '';
+    } finally {
+      btn.disabled = false;
+      input.value = '';
+    }
+  });
+}
+
+/* ---------- shared: resume preview ---------- */
+function resumePreviewHTML(data) {
+  const h = data.header || {};
+  const sections = data.sections || [];
+  const headerHTML = (h.name || h.contact)
+    ? `<div class="rp-name">${h.name || ''}</div><div class="rp-contact">${h.contact || ''}</div>`
+    : '';
+  return `<div class="resume-preview" id="resume-preview">
+    ${headerHTML}
+    ${sections.map(s => `
+      <div class="rp-section">
+        <div class="rp-title">${s.title}</div>
+        ${(s.items || []).map(it => `<div class="rp-item">${it}</div>`).join('')}
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+/* ---------- ① Parse JD ---------- */
 const jdInput = document.getElementById('jd-input');
 const parseBtn = document.getElementById('parse-btn');
 const result = document.getElementById('result');
-const roleTitle = document.getElementById('role-title');
-
-// 前端若以 file:// 打开，则指向本地后端；否则用相对路径（由后端托管时）。
-const API_BASE = location.protocol === 'file:' ? 'http://localhost:8000' : '';
-
-const params = new URLSearchParams(location.search);
-const role = JOBS.find(j => j.id === params.get('role'));
-roleTitle.textContent = role ? role.title : 'Manual JD upload';
 
 const GROUPS = [
   { key: 'hard', label: 'Hard requirements' },
@@ -24,40 +86,26 @@ const GROUPS = [
   { key: 'plus', label: 'Bonus points' },
 ];
 
-// 示例结果（后端未启动时的兜底展示）
 function sampleResult() {
   return {
     matched_jobs: [],
-    summary: role
-      ? `This ${role.function} role centres on detail, modelling and follow-through.`
-      : 'This role centres on detail, analysis and ownership.',
+    summary: role ? `This ${role.function} role centres on detail, modelling and follow-through.` : 'This role centres on detail, analysis and ownership.',
     requirements: {
-      hard: [
-        { item: 'Excel financial modelling (3-statement / DCF)', level: 3, source: 'T02', justification: 'Core deliverable named in the JD' },
-        { item: 'Financial statement analysis', level: 3, source: 'T15', justification: 'Level 3 requirement' },
-      ],
-      soft: [
-        { item: 'Written communication', level: 3, source: 'B04', justification: 'Client-facing output' },
-        { item: 'Ownership & follow-through', level: 3, source: 'B03', justification: 'Works under tight deadlines' },
-      ],
-      plus: [
-        { item: 'Bloomberg / Wind terminal experience', source: 'T10', justification: 'Market data tooling' },
-      ],
+      hard: [{ item: 'Excel financial modelling (3-statement / DCF)', level: 3, source: 'T02', justification: 'Core deliverable named in the JD' }],
+      soft: [{ item: 'Written communication', level: 3, source: 'B04', justification: 'Client-facing output' }],
+      plus: [{ item: 'Bloomberg / Wind experience', source: 'T10', justification: 'Market data tooling' }],
     },
   };
 }
 
 function cardHTML(text, why) {
-  return `
-    <div class="req-card">
-      <div class="req-card__body">
-        <div class="req-card__text" contenteditable="true">${text}</div>
-        <div class="req-card__why">${why}</div>
-      </div>
-      <div class="req-card__tools">
-        <button class="icon-btn" data-del title="Delete">✕</button>
-      </div>
-    </div>`;
+  return `<div class="req-card">
+    <div class="req-card__body">
+      <div class="req-card__text" contenteditable="true">${text}</div>
+      <div class="req-card__why">${why}</div>
+    </div>
+    <div class="req-card__tools"><button class="icon-btn" data-del title="Delete">✕</button></div>
+  </div>`;
 }
 
 function renderResult(data, isSample) {
@@ -101,26 +149,16 @@ async function parseJD() {
     if (data.error) throw new Error(data.error);
     renderResult(data, false);
   } catch (e) {
-    renderResult(sampleResult(), true); // 后端未启动 → 展示示例
+    renderResult(sampleResult(), true);
   } finally {
     parseBtn.disabled = false;
     parseBtn.textContent = 'Parse JD';
   }
 }
 
-function switchFn(name) {
-  tabs.forEach(t => t.classList.toggle('is-active', t.dataset.fn === name));
-  Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== name; });
-}
-
-tabs.forEach(t => t.addEventListener('click', () => switchFn(t.dataset.fn)));
 parseBtn.addEventListener('click', parseJD);
-
 result.addEventListener('click', e => {
-  if (e.target.closest('[data-del]')) {
-    e.target.closest('.req-card').remove();
-    return;
-  }
+  if (e.target.closest('[data-del]')) { e.target.closest('.req-card').remove(); return; }
   const add = e.target.closest('[data-add]');
   if (add) {
     const group = result.querySelector(`.req-group[data-key="${add.dataset.add}"]`);
@@ -131,3 +169,120 @@ result.addEventListener('click', e => {
   }
   if (e.target.closest('#regen-btn')) parseJD();
 });
+
+/* ---------- ② Experiences → Resume ---------- */
+const EXP_SECTIONS = [
+  { key: 'Education', label: 'Education', hint: 'Degree, major, GPA / rank, relevant coursework, honours', placeholder: 'e.g. Finance major at X University, GPA 3.7/4.0; coursework: Financial Reporting, Valuation' },
+  { key: 'Internships', label: 'Internships / Work', hint: 'What you did, the tools / skills you used, the result (with numbers), and your role', placeholder: 'e.g. Big 4 audit intern: vouched 200+ transactions, made 15 working papers, found 5 discrepancies in reconciliation' },
+  { key: 'Projects', label: 'Projects & Research', hint: 'What you built or researched, your method, and the outcome / who used it', placeholder: 'e.g. built a financial model for a course project, analysed 3 years of data' },
+  { key: 'Competitions', label: 'Competitions & Awards', hint: 'Which competition / award, your part, the scale and result', placeholder: 'e.g. business case competition, regional top 3 out of 40 teams' },
+  { key: 'Leadership', label: 'Leadership & Activities', hint: 'What you led or organized, how many people, and what changed', placeholder: 'e.g. publicity minister of student union, organized 3 events of ~200 people each' },
+  { key: 'Skills', label: 'Skills & Certifications', hint: 'Tools and languages you actually use, certifications with level', placeholder: 'e.g. Excel (VLOOKUP, pivot tables), Python, CPA / ACCA in progress' },
+];
+
+function renderExpSections() {
+  document.getElementById('exp-sections').innerHTML = EXP_SECTIONS.map(s => `
+    <details class="exp-section" open>
+      <summary>${s.label}</summary>
+      <p class="exp-hint">${s.hint}</p>
+      <textarea data-exp="${s.key}" placeholder="${s.placeholder}"></textarea>
+    </details>
+  `).join('');
+}
+
+function gatherExperiences() {
+  const parts = [];
+  EXP_SECTIONS.forEach(s => {
+    const ta = document.querySelector(`textarea[data-exp="${s.key}"]`);
+    const v = ta ? ta.value.trim() : '';
+    if (v) parts.push(`[${s.label}]\n${v}`);
+  });
+  return parts.join('\n\n');
+}
+
+async function generateResume() {
+  const jd = document.getElementById('gen-jd').value.trim();
+  const exp = gatherExperiences();
+  if (!jd) { alert('Please paste or upload a JD first.'); return; }
+  if (!exp) { alert('Please write at least one experience.'); return; }
+
+  const btn = document.getElementById('gen-btn');
+  const out = document.getElementById('gen-result');
+  btn.disabled = true;
+  btn.textContent = 'Generating… (takes ~15s)';
+  try {
+    const res = await fetch(`${API_BASE}/api/resume/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jd_text: jd, experiences: exp }),
+    });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || 'HTTP ' + res.status); }
+    const data = await res.json();
+    out.innerHTML = '<h4>Your resume</h4>' + resumePreviewHTML(data) + '<button class="btn btn--ghost btn--sm" style="margin-top:16px;" onclick="window.print()">Print / Save as PDF</button>';
+    out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    alert('Generation failed: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generate Resume';
+  }
+}
+
+/* ---------- ③ Optimize Resume ---------- */
+async function optimizeResume() {
+  const resume = document.getElementById('opt-resume').value.trim();
+  const jd = document.getElementById('opt-jd').value.trim();
+  if (!resume) { alert('Please upload or paste your resume first.'); return; }
+  if (!jd) { alert('Please paste or upload the JD first.'); return; }
+
+  const btn = document.getElementById('opt-btn');
+  const out = document.getElementById('opt-result');
+  btn.disabled = true;
+  btn.textContent = 'Optimizing… (takes ~20s)';
+  try {
+    const res = await fetch(`${API_BASE}/api/resume/optimize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ resume_text: resume, jd_text: jd }),
+    });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || 'HTTP ' + res.status); }
+    const data = await res.json();
+
+    const issues = (data.issues || []).map(i => `
+      <div class="issue">
+        <div class="issue__head">
+          <span class="sev sev--${i.severity || 'medium'}">${i.severity || 'medium'}</span>
+          ${i.location ? `<span class="muted" style="font-size:12px;">${i.location}</span>` : ''}
+        </div>
+        <div class="issue__problem">${i.problem}</div>
+        ${i.fix ? `<div class="issue__fix">→ ${i.fix}</div>` : ''}
+      </div>`).join('');
+
+    const gaps = (data.gaps || []).map(g => `<li>${g}</li>`).join('');
+
+    out.innerHTML = `
+      <h4>Issues found (${(data.issues || []).length})</h4>
+      ${issues || '<p class="muted">No issues found.</p>'}
+      ${gaps ? `<h4 style="margin-top:24px;">Missing from your resume</h4><ul class="gap-list">${gaps}</ul>` : ''}
+      ${data.revised_resume ? '<h4 style="margin-top:24px;">Revised resume</h4>' + resumePreviewHTML(data.revised_resume) : ''}
+      <button class="btn btn--ghost btn--sm" style="margin-top:16px;" onclick="window.print()">Print / Save as PDF</button>
+    `;
+    out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    alert('Optimization failed: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Optimize Resume';
+  }
+}
+
+/* ---------- init ---------- */
+renderExpSections();
+document.getElementById('gen-btn').addEventListener('click', generateResume);
+document.getElementById('opt-btn').addEventListener('click', optimizeResume);
+bindUpload('jd-upload-btn', 'jd-upload-status', 'jd-input');
+bindUpload('gen-jd-upload', 'gen-jd-status', 'gen-jd');
+bindUpload('opt-resume-upload', 'opt-resume-status', 'opt-resume');
+bindUpload('opt-jd-upload', 'opt-jd-status', 'opt-jd');

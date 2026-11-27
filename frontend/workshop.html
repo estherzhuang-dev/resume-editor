@@ -17,7 +17,6 @@
   <main class="workshop">
     <h1 class="workshop__role" id="role-title">Workshop</h1>
 
-    <!-- 三个并列功能 -->
     <div class="fn-tabs">
       <button class="fn-tab is-active" data-fn="parse">
         <span class="fn-tab__n">01</span>
@@ -33,27 +32,63 @@
       </button>
     </div>
 
-    <!-- 功能①：拆 JD -->
+    <!-- ① 拆 JD -->
     <section class="card" id="panel-parse">
       <textarea class="jd-input" id="jd-input" placeholder="Paste the job description here…"></textarea>
       <div class="parse-actions">
         <button class="btn" id="parse-btn">Parse JD</button>
-        <span class="upload-note">or upload a screenshot / PDF (coming soon)</span>
+        <button class="btn btn--ghost btn--sm" id="jd-upload-btn">Upload JD (PDF)</button>
+        <span class="upload-note" id="jd-upload-status"></span>
       </div>
-
       <div class="result" id="result" hidden></div>
     </section>
 
-    <!-- 功能②：大白话 → 简历（占位） -->
-    <section class="card placeholder" id="panel-generate" hidden>
-      <div class="placeholder__title">Experiences → Resume</div>
-      <p>Describe your experiences in plain words, and we'll turn them into a resume.<br>This flow is under construction.</p>
+    <!-- ② 大白话 → 简历 -->
+    <section id="panel-generate" hidden>
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Target role (JD)</h3>
+        <p class="sub">Paste the JD, or upload it as a PDF.</p>
+        <textarea class="jd-input" id="gen-jd" placeholder="Paste the job description here…"></textarea>
+        <div class="parse-actions">
+          <button class="btn btn--ghost btn--sm" id="gen-jd-upload">Upload JD (PDF)</button>
+          <span class="upload-note" id="gen-jd-status"></span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Your experiences</h3>
+        <p class="sub">Write in plain words (Chinese or English) — we'll turn them into a resume.</p>
+        <div id="exp-sections"></div>
+      </div>
+
+      <button class="btn" id="gen-btn">Generate Resume</button>
+      <div class="result-block" id="gen-result" hidden></div>
     </section>
 
-    <!-- 功能③：简历优化（占位） -->
-    <section class="card placeholder" id="panel-optimize" hidden>
-      <div class="placeholder__title">Optimize Resume</div>
-      <p>Upload your existing resume, and we'll compare it against the JD.<br>This flow is under construction.</p>
+    <!-- ③ 简历优化 -->
+    <section id="panel-optimize" hidden>
+      <div class="ws-grid">
+        <div class="card">
+          <h3>Your resume</h3>
+          <p class="sub">Upload the PDF, or paste the text.</p>
+          <div class="upload-row">
+            <button class="btn btn--ghost btn--sm" id="opt-resume-upload">Upload Resume (PDF)</button>
+            <span class="upload-note" id="opt-resume-status"></span>
+          </div>
+          <textarea class="jd-input" id="opt-resume" placeholder="Your current resume text…"></textarea>
+        </div>
+        <div class="card">
+          <h3>Target role (JD)</h3>
+          <p class="sub">Paste or upload the JD.</p>
+          <div class="upload-row">
+            <button class="btn btn--ghost btn--sm" id="opt-jd-upload">Upload JD (PDF)</button>
+            <span class="upload-note" id="opt-jd-status"></span>
+          </div>
+          <textarea class="jd-input" id="opt-jd" placeholder="Paste the job description here…"></textarea>
+        </div>
+      </div>
+      <button class="btn" id="opt-btn">Optimize Resume</button>
+      <div class="result-block" id="opt-result" hidden></div>
     </section>
   </main>
 

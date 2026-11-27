@@ -1,14 +1,15 @@
-"""ResumeUp 后端入口：FastAPI + 6 个 AI 功能路由 + 前端静态托管。
+"""ResumeUp 后端入口：FastAPI + AI 功能路由 + 流水线 + 文件上传 + 前端托管。
 
-运行：cd backend && uvicorn app.main:app --reload --port 8000
-然后浏览器打开 http://localhost:8000
+运行：cd backend && uvicorn app.main:app --port 8000
 """
+import io
 import json
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from pypdf import PdfReader
 
 from . import ai_client, knowledge
 
@@ -16,13 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 FRONTEND_DIR = ROOT / "frontend"
 
 app = FastAPI(title="ResumeUp API")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 SYSTEM = (
     "You are an expert resume and JD assistant. "
@@ -31,36 +26,12 @@ SYSTEM = (
 
 # 6 个 AI 功能：prompt 文件名 + 输入占位符 + 要注入的知识库表
 TASKS = {
-    "jd_parse": {
-        "prompt": "jd_parse",
-        "inputs": ["jd_text"],
-        "knowledge": ["job_library", "keyword_rules", "scoring_standards"],
-    },
-    "career_profile": {
-        "prompt": "career_profile",
-        "inputs": ["experiences"],
-        "knowledge": ["experience_taxonomy", "classification_rules"],
-    },
-    "experience_filter": {
-        "prompt": "experience_filter",
-        "inputs": ["profile", "jd_requirements"],
-        "knowledge": ["scoring_standards"],
-    },
-    "experience_polish": {
-        "prompt": "experience_polish",
-        "inputs": ["experience", "company_requirements"],
-        "knowledge": ["scoring_standards"],
-    },
-    "resume_generate": {
-        "prompt": "resume_generate",
-        "inputs": ["selected_experiences", "jd_requirements"],
-        "knowledge": ["experience_taxonomy"],
-    },
-    "resume_optimize": {
-        "prompt": "resume_optimize",
-        "inputs": ["resume_text", "jd_requirements"],
-        "knowledge": ["scoring_standards"],
-    },
+    "jd_parse": {"prompt": "jd_parse", "inputs": ["jd_text"], "knowledge": ["job_library", "keyword_rules", "scoring_standards"]},
+    "career_profile": {"prompt": "career_profile", "inputs": ["experiences"], "knowledge": ["experience_taxonomy", "classification_rules"]},
+    "experience_filter": {"prompt": "experience_filter", "inputs": ["profile", "jd_requirements"], "knowledge": ["scoring_standards"]},
+    "experience_polish": {"prompt": "experience_polish", "inputs": ["experience", "company_requirements"], "knowledge": ["scoring_standards"]},
+    "resume_generate": {"prompt": "resume_generate", "inputs": ["selected_experiences", "jd_requirements"], "knowledge": ["experience_taxonomy"]},
+    "resume_optimize": {"prompt": "resume_optimize", "inputs": ["resume_text", "jd_requirements"], "knowledge": ["scoring_standards"]},
 }
 
 
@@ -77,9 +48,28 @@ def build_prompt(task: str, data: dict) -> str:
     return template
 
 
+def run_single(task: str, data: dict):
+    prompt = build_prompt(task, data)
+    try:
+        raw = ai_client.chat_text(SYSTEM, prompt)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"AI call failed ({task}): {e}")
+    parsed = ai_client.extract_json(raw)
+    if parsed is None:
+        raise HTTPException(status_code=502, detail=f"AI returned non-JSON ({task}): {raw[:200]}")
+    return parsed
+
+
+def _jd_context(jd_text: str) -> str:
+    """拆 JD 并把需求整理成后续步骤要用的上下文 JSON 字符串。"""
+    jd = run_single("jd_parse", {"jd_text": jd_text})
+    ctx = {"summary": jd.get("summary"), "requirements": jd.get("requirements")}
+    return json.dumps(ctx, ensure_ascii=False)
+
+
 @app.get("/api/health")
 def health():
-    return {"ok": True, "model": __import__("os").getenv("AI_MODEL", "deepseek-chat")}
+    return {"ok": True}
 
 
 @app.post("/api/ai/{task}")
@@ -87,15 +77,53 @@ async def run_task(task: str, request: Request):
     if task not in TASKS:
         raise HTTPException(status_code=404, detail=f"unknown task: {task}")
     body = await request.json()
-    prompt = build_prompt(task, body)
-    try:
-        raw = ai_client.chat_text(SYSTEM, prompt)
-    except Exception as e:
-        raise HTTPException(status_code=502, detail=f"AI call failed: {e}")
-    parsed = ai_client.extract_json(raw)
-    if parsed is None:
-        return {"error": "non_json", "raw": raw}
-    return parsed
+    return run_single(task, body)
+
+
+@app.post("/api/resume/generate")
+async def generate_resume(request: Request):
+    """功能②：大白话经历 + JD → 完整简历（内部跑 jd_parse → career_profile → resume_generate）。"""
+    body = await request.json()
+    experiences = str(body.get("experiences", "")).strip()
+    jd_text = str(body.get("jd_text", "")).strip()
+    if not experiences or not jd_text:
+        raise HTTPException(status_code=400, detail="experiences and jd_text are required")
+    jd_req = _jd_context(jd_text)
+    profile = run_single("career_profile", {"experiences": experiences})
+    return run_single("resume_generate", {
+        "selected_experiences": json.dumps(profile, ensure_ascii=False),
+        "jd_requirements": jd_req,
+    })
+
+
+@app.post("/api/resume/optimize")
+async def optimize_resume(request: Request):
+    """功能③：已有简历 + JD → 问题清单 + 不足 + 修改稿（内部跑 jd_parse → resume_optimize）。"""
+    body = await request.json()
+    resume_text = str(body.get("resume_text", "")).strip()
+    jd_text = str(body.get("jd_text", "")).strip()
+    if not resume_text or not jd_text:
+        raise HTTPException(status_code=400, detail="resume_text and jd_text are required")
+    jd_req = _jd_context(jd_text)
+    return run_single("resume_optimize", {"resume_text": resume_text, "jd_requirements": jd_req})
+
+
+@app.post("/api/upload/extract")
+async def upload_extract(file: UploadFile = File(...)):
+    """上传 PDF / TXT，提取纯文本返回（JD、简历都走这里）。"""
+    filename = (file.filename or "").lower()
+    content = await file.read()
+    if filename.endswith(".pdf"):
+        try:
+            reader = PdfReader(io.BytesIO(content))
+            text = "\n".join((p.extract_text() or "") for p in reader.pages)
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Could not read PDF: {e}")
+    elif filename.endswith((".txt", ".md")):
+        text = content.decode("utf-8", errors="replace")
+    else:
+        raise HTTPException(status_code=400, detail="Only PDF or TXT files are supported")
+    return {"text": text.strip(), "filename": file.filename}
 
 
 # 托管前端（放在 API 路由之后）
