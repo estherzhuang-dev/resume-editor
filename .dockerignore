@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+database/
+uploads/
+references/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.log
