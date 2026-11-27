@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeUp — Workshop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Resume<span>Up</span></a>
+    <div class="topbar__actions">
+      <a class="topbar__link" href="app.html">← All roles</a>
+    </div>
+  </header>
+
+  <main class="workshop">
+    <h1 class="workshop__role" id="role-title">Workshop</h1>
+
+    <!-- 三个并列功能 -->
+    <div class="fn-tabs">
+      <button class="fn-tab is-active" data-fn="parse">
+        <span class="fn-tab__n">01</span>
+        <span class="fn-tab__label">Parse JD</span>
+      </button>
+      <button class="fn-tab" data-fn="generate">
+        <span class="fn-tab__n">02</span>
+        <span class="fn-tab__label">Experiences → Resume</span>
+      </button>
+      <button class="fn-tab" data-fn="optimize">
+        <span class="fn-tab__n">03</span>
+        <span class="fn-tab__label">Optimize Resume</span>
+      </button>
+    </div>
+
+    <!-- 功能①：拆 JD -->
+    <section class="card" id="panel-parse">
+      <textarea class="jd-input" id="jd-input" placeholder="Paste the job description here…"></textarea>
+      <div class="parse-actions">
+        <button class="btn" id="parse-btn">Parse JD</button>
+        <span class="upload-note">or upload a screenshot / PDF (coming soon)</span>
+      </div>
+
+      <div class="result" id="result" hidden></div>
+    </section>
+
+    <!-- 功能②：大白话 → 简历（占位） -->
+    <section class="card placeholder" id="panel-generate" hidden>
+      <div class="placeholder__title">Experiences → Resume</div>
+      <p>Describe your experiences in plain words, and we'll turn them into a resume.<br>This flow is under construction.</p>
+    </section>
+
+    <!-- 功能③：简历优化（占位） -->
+    <section class="card placeholder" id="panel-optimize" hidden>
+      <div class="placeholder__title">Optimize Resume</div>
+      <p>Upload your existing resume, and we'll compare it against the JD.<br>This flow is under construction.</p>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/workshop.js"></script>
+</body>
+</html>

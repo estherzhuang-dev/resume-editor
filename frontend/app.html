@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeUp — Choose your target role</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Resume<span>Up</span></a>
+    <div class="topbar__actions">
+      <a class="topbar__link" href="#">Sign in</a>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- 左：个人中心（未登录态） -->
+    <aside class="panel">
+      <div class="panel__avatar">👤</div>
+      <button class="btn btn--ghost btn--sm">Sign in / Register</button>
+      <p class="panel__hint">Sign in to save your resumes and history.</p>
+    </aside>
+
+    <!-- 右：岗位分类 / 具体岗位 -->
+    <section class="stage">
+      <!-- 视图 A：分类 -->
+      <div id="view-domains">
+        <h2 class="stage__title">Choose your target role</h2>
+        <p class="stage__sub">Pick a field to see the roles we can help you prepare for.</p>
+        <div class="domain-grid" id="domain-grid"></div>
+      </div>
+
+      <!-- 视图 B：具体岗位 -->
+      <div id="view-roles" hidden>
+        <div class="stage__head">
+          <span class="back-link" id="back-link">← All fields</span>
+          <h2 class="stage__title" id="roles-title"></h2>
+        </div>
+        <div class="role-grid" id="role-grid"></div>
+        <div class="manual-entry">
+          Can't find your role? <a href="workshop.html">Upload a JD manually</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
