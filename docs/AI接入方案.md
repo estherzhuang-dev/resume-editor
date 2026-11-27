@@ -50,6 +50,8 @@ prompts/*.md   ← 所有提示词模板（团队可改词，不动代码）
 | `resume_generate.md` | 简历生成 | `{{selected_experiences}}` + `{{jd_requirements}}` |
 | `resume_optimize.md` | 简历优化 | `{{resume_text}}` + `{{jd_requirements}}` |
 
+> 2026-11-27 更新：6 个提示词已写入 `prompts/`。除下表占位符外，还注入岗位知识库（`data/岗位库/` 的 5 张表）作为上下文变量：`{{job_library}}`、`{{scoring_standards}}`、`{{experience_taxonomy}}`、`{{keyword_rules}}`、`{{classification_rules}}`。
+
 **每个提示词文件里写清楚：**
 1. 角色设定（如「你是一名资深 HR / 简历专家」）。
 2. 输入（用 `{{变量}}` 占位）。

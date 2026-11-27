@@ -1,0 +1,35 @@
+﻿keyword_id,phrase_in_jd,mapped_job_ids,match_weight,disambiguation_rule
+K0428,due diligence,FIN-IB-01; FIN-PE-01; ACC-DA-01; CON-PT-01,3,financial due diligence -> IB / PE / ACC-DA-01. commercial due diligence -> CON-PT-01 / CON-SC-01. 'DD support' alone -> IB.
+K0429,financial model,FIN-IB-01; FIN-PE-01; ACC-DA-01; FIN-CF-01; CRS-RE-01,3,'3-statement' or 'LBO' -> IB/PE. 'budget/forecast' -> FIN-CF-01. 'feasibility' -> CRS-RE-01.
+K0430,research,CON-PT-01; FIN-ER-01; MKT-MR-01; PUB-TT-01,1,Too generic on its own. Use the counterparty: 'expert interview / desk research' -> CON-PT-01; 'initiation of coverage' -> FIN-ER-01; 'questionnaire' -> MKT-MR-01.
+K0431,data analysis,CRS-BA-01; MKT-GR-01; FIN-RM-01; CRS-OP-01,1,Check the tool named: SQL -> CRS-BA-01; ad platforms -> MKT-GR-01; VaR/limits -> FIN-RM-01.
+K0432,dashboard,CRS-BA-01; FIN-CF-01; MKT-CR-01,2,Tableau/Power BI + product metrics -> CRS-BA-01; management reporting -> FIN-CF-01; lifecycle -> MKT-CR-01.
+K0433,KOL,MKT-DG-01; MKT-EC-01,2,Content/community focus -> MKT-DG-01. GMV/conversion focus -> MKT-EC-01.
+K0434,campaign,MKT-BR-01; MKT-DG-01; MKT-GR-01,1,Brand equity and agency management -> MKT-BR-01; content calendar -> MKT-DG-01; CAC/ROAS -> MKT-GR-01.
+K0435,audit,ACC-AU-01; ACC-IA-01,2,External/statutory or busy season -> ACC-AU-01. SOX/controls inside a company -> ACC-IA-01.
+K0436,working paper,ACC-AU-01; ACC-IA-01; ACC-FA-01,2,External audit -> ACC-AU-01; NAV/fund -> ACC-FA-01.
+K0437,valuation,FIN-IB-01; FIN-PE-01; ACC-DA-01; CRS-RE-01; FIN-AM-01,2,M&A context -> IB/PE. Purchase price allocation -> ACC-DA-01. Asset-level -> CRS-RE-01.
+K0438,strategy,CON-SC-01; CON-MC-01; CON-CD-01,1,Third-party client -> CON-SC-01/CON-MC-01. In-house -> CON-CD-01.
+K0439,case interview,CON-SC-01; CON-MC-01; CON-BQ-01,2,MBB process -> CON-SC-01. Big 4/Tier 2 -> CON-MC-01.
+K0440,PTA,CON-PT-01,3,"Part-time assistant, project-based. Never map to a full internship."
+K0441,part-time assistant,CON-PT-01,3,Same as PTA.
+K0442,expert interview,CON-PT-01; CON-BQ-01; CON-SC-01,2,Note-taking and scheduling -> CON-PT-01. Owning the interview programme -> CON-SC-01.
+K0443,market map,FIN-VC-01; CON-PT-01; CON-CD-01,2,Startups -> FIN-VC-01. Industry landscape -> CON-PT-01/CON-CD-01.
+K0444,SQL,CRS-BA-01; MKT-GR-01; MKT-CR-01; CRS-PD-01,2,Analyst title -> CRS-BA-01; growth -> MKT-GR-01.
+K0445,Python,CRS-BA-01; FIN-RM-01; FIN-FT-01; CON-EP-01,1,Data pipeline -> CRS-BA-01; risk models -> FIN-RM-01; econometrics -> CON-EP-01.
+K0446,Excel,FIN-CF-01; ACC-AU-01; CON-PT-01; MKT-EC-01,1,"Never a differentiator alone. Use it only with the deliverable (model, reconciliation, tracker)."
+K0447,PowerPoint,CON-SC-01; MKT-PM-01; CON-PT-01,1,Client decks -> consulting. Launch decks -> MKT-PM-01.
+K0448,Bloomberg,FIN-ST-01; FIN-ER-01; FIN-AM-01,2,Trading desk -> FIN-ST-01. Research -> FIN-ER-01.
+K0449,Wind,FIN-ER-01; FIN-AM-01; FIN-IB-01,2,China market data; strongest signal for ER and AM.
+K0450,IFRS,ACC-CA-01; ACC-AU-01; ACC-DA-01,2,Reporting role -> ACC-CA-01. Audit -> ACC-AU-01.
+K0451,month-end close,ACC-CA-01; FIN-CF-01,2,Ledger ownership -> ACC-CA-01. FP&A reporting -> FIN-CF-01.
+K0452,KYC,FIN-CB-01; FIN-WM-01; CRS-LG-01,2,Client onboarding -> banking/wealth. Compliance programme -> CRS-LG-01.
+K0453,credit,FIN-CB-01; FIN-RM-01,2,Client credit memo -> FIN-CB-01. Portfolio risk -> FIN-RM-01.
+K0454,ESG,CON-ES-01; CRS-ES-01,2,Advisory project -> CON-ES-01. In-house reporting -> CRS-ES-01.
+K0455,procurement,CRS-OP-01,3,Supply chain only.
+K0456,user research,CRS-PD-01; MKT-PM-01; MKT-MR-01,2,Product discovery -> CRS-PD-01. Positioning -> MKT-PM-01. Study design -> MKT-MR-01.
+K0457,roadshow,FIN-CM-01; FIN-IB-01,2,Capital markets execution -> FIN-CM-01.
+K0458,NAV,ACC-FA-01; FIN-AM-01,2,Fund accounting ops -> ACC-FA-01. Portfolio reporting -> FIN-AM-01.
+K0459,policy brief,PUB-GA-01; PUB-TT-01,3,Government affairs -> PUB-GA-01. Research institute -> PUB-TT-01.
+K0460,grant proposal,PUB-NG-01,3,NGO funding only.
+K0461,internship,ANY,0,Generic. Do not classify on this word.

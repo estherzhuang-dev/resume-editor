@@ -37,6 +37,8 @@
 │   ├── requirements.txt       # Python 依赖清单
 │   └── .env.example           # 配置模板（复制成 .env 填 key）
 ├── prompts/                   # AI 提示词模板
+├── data/                      # 源数据（手工维护，提交 git）
+│   └── 岗位库/                 # 岗位 Excel / CSV（分类 + 岗位 + 基础 JD）
 ├── database/                  # SQLite 数据文件（自动生成，不提交）
 └── uploads/                   # 用户上传的简历（不提交）
 ```
