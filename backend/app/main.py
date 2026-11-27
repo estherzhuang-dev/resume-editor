@@ -4,6 +4,7 @@
 """
 import io
 import json
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request, UploadFile, File
@@ -11,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pypdf import PdfReader
 
-from . import ai_client, knowledge
+from . import ai_client, knowledge, db
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FRONTEND_DIR = ROOT / "frontend"
@@ -50,13 +51,17 @@ def build_prompt(task: str, data: dict) -> str:
 
 def run_single(task: str, data: dict):
     prompt = build_prompt(task, data)
+    model = os.getenv("AI_MODEL", "deepseek-chat")
     try:
         raw = ai_client.chat_text(SYSTEM, prompt)
     except Exception as e:
+        db.log_ai_record(task_type=task, input_data=data, model=model, status="failed", error=str(e))
         raise HTTPException(status_code=502, detail=f"AI call failed ({task}): {e}")
     parsed = ai_client.extract_json(raw)
     if parsed is None:
+        db.log_ai_record(task_type=task, input_data=data, output_data={"raw": raw[:500]}, model=model, status="failed", error="non_json")
         raise HTTPException(status_code=502, detail=f"AI returned non-JSON ({task}): {raw[:200]}")
+    db.log_ai_record(task_type=task, input_data=data, output_data=parsed, model=model, status="success")
     return parsed
 
 
@@ -70,6 +75,11 @@ def _jd_context(jd_text: str) -> str:
 @app.get("/api/health")
 def health():
     return {"ok": True}
+
+
+@app.get("/api/records")
+def records(limit: int = 20):
+    return db.recent_records(limit)
 
 
 @app.post("/api/ai/{task}")
