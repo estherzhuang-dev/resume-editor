@@ -46,9 +46,17 @@ natapp 把你本地的 `8000` 端口映射成一个公网网址（`xxx.natappfre
    - `ADMIN_USERNAME=admin`、`ADMIN_PASSWORD`（自定义）
 5. 部署完成后，得到 `https://xxx.onrender.com`
 
+### 加一个 PostgreSQL 数据库（数据永久，强烈建议）
+
+1. Render 控制台 → **New → PostgreSQL**（选 Free）
+2. 创建后，在它的页面复制 **Internal Database URL**（形如 `postgres://...`）
+3. 回到你的 web 服务（resumeup）→ **Environment** → 添加变量：
+   - Key = `DATABASE_URL`，Value = 刚才复制的那个 URL
+4. Render 会自动重新部署；部署后数据库就换成 PostgreSQL，注册账号 / 保存的简历都永久保留
+
 ### 云部署的注意点
 
-- 云上的 SQLite 是**临时磁盘**，重启会清空数据（试用够用；正式用需换 PostgreSQL）
+- 数据库：本地用 SQLite，云端建议用 **PostgreSQL**（见上一步，数据永久）
 - 图片 OCR（RapidOCR）在云上首次会下载模型，可能较慢
 - 冷启动（免费版空闲后首次访问）可能要等几十秒
 

@@ -7,3 +7,4 @@ sqlalchemy
 python-multipart
 pypdf
 rapidocr-onnxruntime
+psycopg2-binary
