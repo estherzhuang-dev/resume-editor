@@ -16,10 +16,27 @@ function downloadFile(content, filename, mime) {
   URL.revokeObjectURL(url);
 }
 
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Failed to load ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function ensurePDFLibs() {
+  if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+}
+
 async function saveAsPDF() {
   const el = getResumeEl();
   if (!el) { alert('No resume to save.'); return; }
   try {
+    await ensurePDFLibs();
     const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' });
     const img = canvas.toDataURL('image/png');
     const { jsPDF } = window.jspdf;
