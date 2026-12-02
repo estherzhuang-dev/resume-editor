@@ -417,3 +417,35 @@ button { font-family: inherit; }
   .topbar { padding: 16px 20px; }
   .workshop { padding: 24px 20px 60px; }
 }
+
+/* ---------- 字体统一加大一档 ---------- */
+body { font-size: 17px; }
+.btn { font-size: 16px; }
+.btn--sm { font-size: 14px; }
+.topbar__link { font-size: 15px; }
+.stage__sub { font-size: 16px; }
+.domain-card__count { font-size: 14px; }
+.role-card__title { font-size: 16px; }
+.role-card__function { font-size: 14px; }
+.role-card__meta { font-size: 13px; }
+.jd-input, .exp-section textarea, .field input, .modal input, .modal textarea { font-size: 16px; }
+.exp-section summary { font-size: 16px; }
+.exp-hint, .sub, .field span { font-size: 14px; }
+.req-card__text { font-size: 16px; }
+.req-card__why { font-size: 14px; }
+.issue__problem { font-size: 15px; }
+.issue__fix { font-size: 14px; }
+.rp-item { font-size: 15px; }
+.rp-contact { font-size: 14px; }
+.panel__hint, .manual-entry, .upload-note { font-size: 15px; }
+.stat__label { font-size: 13px; }
+.history-item__title { font-size: 14px; }
+.history-item__meta { font-size: 13px; }
+.table { font-size: 15px; }
+.table th { font-size: 13px; }
+
+/* ---------- 保存菜单 ---------- */
+.save-menu { position: relative; display: inline-block; }
+.save-menu__options { position: absolute; top: 100%; left: 0; margin-top: 4px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 6px 20px rgba(0,0,0,.1); z-index: 30; min-width: 200px; overflow: hidden; }
+.save-menu__option { display: block; width: 100%; padding: 10px 14px; border: none; background: #fff; text-align: left; font-size: 14px; cursor: pointer; color: var(--ink); }
+.save-menu__option:hover { background: var(--card); }

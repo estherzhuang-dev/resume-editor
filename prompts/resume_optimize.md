@@ -27,6 +27,7 @@
   ],
   "gaps": ["No financial-modelling skills mentioned", "GPA missing from education"],
   "revised_resume": {
+    "header": {"name": "Zhang San", "contact": "zhang@example.com | Shanghai"},
     "sections": [
       {"title": "EDUCATION", "items": ["... (revised)"]}
     ]
@@ -41,4 +42,5 @@
 - `revised_resume` 是完整修改稿，不另加解释文字。
 - 基于原简历改，**不编造经历**；缺失信息在 `gaps` 里点出即可。
 - `revised_resume` 严格遵循上面写作规范，且**压在一页 A4 以内**（只保留最强相关经历）。
+- `revised_resume` 要包含 `header`（姓名 name + 联系方式 contact），模板与功能②生成的简历一致；原简历里没写的字段用空白占位（如 "Your Name"、"Email | Phone | Location"），不要编造。
 - 输出内容一律英文；中文简历内容理解后转成英文修改稿。

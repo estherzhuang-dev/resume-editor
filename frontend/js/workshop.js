@@ -82,8 +82,8 @@ let lastSource = null;
 function actionsHTML() {
   return `
     <div class="result-actions">
-      <button class="btn" id="save-btn">Save Resume</button>
-      <button class="btn btn--ghost btn--sm" onclick="window.print()">Print / Save as PDF</button>
+      <button class="btn" id="save-btn">Save to account</button>
+      ${saveMenuHTML()}
       <span class="upload-note" id="save-status"></span>
     </div>`;
 }
@@ -91,6 +91,7 @@ function actionsHTML() {
 function bindSave(container) {
   const btn = container.querySelector('#save-btn');
   if (btn) btn.addEventListener('click', () => saveResume(btn));
+  bindSaveMenu(container);
 }
 
 async function saveResume(btn) {

@@ -37,3 +37,4 @@ async function load() {
 }
 
 load();
+bindSaveMenu(document);
