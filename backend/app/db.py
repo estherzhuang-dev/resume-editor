@@ -296,7 +296,7 @@ def mark_applied(user_id, job_id, resume_id):
 def get_applications(user_id):
     _ensure()
     conn = _connect()
-    rows = _all(conn, """SELECT a.id, a.applied_at, j.title AS job_title
+    rows = _all(conn, """SELECT a.id, a.job_id, a.applied_at, j.title AS job_title
                          FROM job_applications a LEFT JOIN jobs j ON a.job_id = j.job_id
                          WHERE a.user_id = ? ORDER BY a.id DESC""", (user_id,))
     conn.close()
@@ -369,6 +369,14 @@ def get_job(job_pk):
     _ensure()
     conn = _connect()
     row = _one(conn, "SELECT * FROM jobs WHERE id = ?", (job_pk,))
+    conn.close()
+    return row
+
+
+def get_job_by_code(job_code):
+    _ensure()
+    conn = _connect()
+    row = _one(conn, "SELECT * FROM jobs WHERE job_id = ?", (job_code,))
     conn.close()
     return row
 

@@ -217,6 +217,14 @@ def stats(authorization: str = Header(default="")):
     return db.get_user_stats(user["id"])
 
 
+@app.get("/api/jobs/{job_code}")
+def get_job(job_code: str):
+    job = db.get_job_by_code(job_code)
+    if not job:
+        raise HTTPException(status_code=404, detail="job not found")
+    return job
+
+
 @app.get("/api/admin/categories")
 def admin_categories(authorization: str = Header(default="")):
     require_admin(authorization)

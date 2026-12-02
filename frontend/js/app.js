@@ -127,10 +127,35 @@ function renderApplied(apps) {
     return;
   }
   el.innerHTML = apps.map(a => `
-    <div class="history-item">
+    <div class="history-item" data-job-id="${a.job_id || ''}">
       <div class="history-item__title">${a.job_title || 'Manual JD'}</div>
-      <div class="history-item__meta">Applied ${(a.applied_at || '').slice(0, 10)}</div>
+      <div class="history-item__meta">Applied ${(a.applied_at || '').slice(0, 10)} · Click to view JD</div>
     </div>`).join('');
+  el.querySelectorAll('.history-item[data-job-id]').forEach(card => {
+    card.addEventListener('click', () => showJobDetail(card.dataset.jobId));
+  });
+}
+
+async function showJobDetail(jobCode) {
+  if (!jobCode) { alert('This application used a manually uploaded JD — no preset job to show.'); return; }
+  try {
+    const res = await fetch(`${API_BASE}/api/jobs/${encodeURIComponent(jobCode)}`);
+    if (!res.ok) throw new Error('not found');
+    const j = await res.json();
+    document.getElementById('job-modal-title').textContent = j.title || '';
+    document.getElementById('job-modal-domain').textContent = `${j.domain || ''}${j.function_family ? ' · ' + j.function_family : ''}`;
+    document.getElementById('job-modal-body').innerHTML = `
+      ${j.engagement_levels ? `<p><strong>Engagement:</strong> ${j.engagement_levels}</p>` : ''}
+      ${j.key_behaviours_top3 ? `<p><strong>Key behaviours:</strong> ${j.key_behaviours_top3}</p>` : ''}
+      ${j.key_skills_top3 ? `<p><strong>Key skills:</strong> ${j.key_skills_top3}</p>` : ''}
+      ${j.core_deliverables ? `<p><strong>What you'll do:</strong> ${j.core_deliverables}</p>` : ''}
+      ${j.jd_signals ? `<p><strong>JD keywords:</strong> ${j.jd_signals}</p>` : ''}
+      <p><strong>Difficulty:</strong> ${j.entry_difficulty ?? '-'} / 5 &nbsp;·&nbsp; <strong>Competition:</strong> ${j.competition ?? '-'} / 5</p>
+    `;
+    document.getElementById('job-modal').hidden = false;
+  } catch (e) {
+    alert('Could not load job details.');
+  }
 }
 
 const appliedToggle = document.getElementById('applied-toggle');
@@ -146,6 +171,10 @@ signoutBtn.addEventListener('click', () => {
   localStorage.removeItem('resumeup_username');
   location.reload();
 });
+
+const jobModal = document.getElementById('job-modal');
+document.getElementById('job-modal-close').addEventListener('click', () => { jobModal.hidden = true; });
+jobModal.addEventListener('click', (e) => { if (e.target === jobModal) jobModal.hidden = true; });
 
 renderDomains();
 initAuth();
