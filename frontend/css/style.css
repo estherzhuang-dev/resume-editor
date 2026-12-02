@@ -405,7 +405,8 @@ button { font-family: inherit; }
 .badge--user { background: var(--card); color: var(--muted); }
 .badge--disabled { background: #f3d8d4; color: #8a3b33; }
 
-.modal { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; z-index: 50; }
+.modal.is-open { display: flex; }
 .modal__card { background: #fff; border-radius: var(--radius-lg); padding: 28px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; }
 .modal__actions { display: flex; gap: 10px; margin-top: 16px; }
 .modal input, .modal textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; }

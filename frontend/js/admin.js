@@ -129,7 +129,7 @@ function openJobModal(job) {
   document.getElementById('j-domain').value = job ? job.domain : '';
   document.getElementById('j-function').value = job ? job.function_family : '';
   document.getElementById('j-basejd').value = job ? (job.base_jd || '') : '';
-  document.getElementById('job-modal').hidden = false;
+  document.getElementById('job-modal').classList.add('is-open');
 }
 
 document.getElementById('job-save').onclick = async () => {
@@ -146,10 +146,10 @@ document.getElementById('job-save').onclick = async () => {
     if (!jobId) return;
     await api('/api/admin/jobs', { method: 'POST', headers: hd(), body: JSON.stringify({ ...payload, job_id: jobId }) });
   }
-  document.getElementById('job-modal').hidden = true;
+  document.getElementById('job-modal').classList.remove('is-open');
   renderJobs();
 };
-document.getElementById('job-cancel').onclick = () => { document.getElementById('job-modal').hidden = true; };
+document.getElementById('job-cancel').onclick = () => { document.getElementById('job-modal').classList.remove('is-open'); };
 
 /* ---------- users ---------- */
 async function renderUsers() {

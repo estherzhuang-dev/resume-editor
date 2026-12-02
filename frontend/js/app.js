@@ -152,7 +152,7 @@ async function showJobDetail(jobCode) {
       ${j.jd_signals ? `<p><strong>JD keywords:</strong> ${j.jd_signals}</p>` : ''}
       <p><strong>Difficulty:</strong> ${j.entry_difficulty ?? '-'} / 5 &nbsp;·&nbsp; <strong>Competition:</strong> ${j.competition ?? '-'} / 5</p>
     `;
-    document.getElementById('job-modal').hidden = false;
+    document.getElementById('job-modal').classList.add('is-open');
   } catch (e) {
     alert('Could not load job details.');
   }
@@ -173,8 +173,8 @@ signoutBtn.addEventListener('click', () => {
 });
 
 const jobModal = document.getElementById('job-modal');
-document.getElementById('job-modal-close').addEventListener('click', () => { jobModal.hidden = true; });
-jobModal.addEventListener('click', (e) => { if (e.target === jobModal) jobModal.hidden = true; });
+document.getElementById('job-modal-close').addEventListener('click', () => { jobModal.classList.remove('is-open'); });
+jobModal.addEventListener('click', (e) => { if (e.target === jobModal) jobModal.classList.remove('is-open'); });
 
 renderDomains();
 initAuth();
