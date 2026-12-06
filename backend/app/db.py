@@ -103,12 +103,11 @@ def init_db():
     conn = _connect()
     for stmt in _schema():
         conn.cursor().execute(stmt)
-    if not IS_PG:
-        for col in ["disabled INTEGER DEFAULT 0", "name TEXT", "city TEXT", "phone TEXT", "linkedin TEXT"]:
-            try:
-                conn.cursor().execute(f"ALTER TABLE users ADD COLUMN {col}")
-            except Exception:
-                pass
+    for col in ["disabled INTEGER DEFAULT 0", "name TEXT", "city TEXT", "phone TEXT", "linkedin TEXT"]:
+        try:
+            conn.cursor().execute(f"ALTER TABLE users ADD COLUMN {col}")
+        except Exception:
+            pass
     conn.commit()
     conn.close()
 

@@ -201,11 +201,16 @@ document.getElementById('profile-save').addEventListener('click', async () => {
     phone: document.getElementById('p-phone').value.trim(),
     linkedin: document.getElementById('p-linkedin').value.trim(),
   };
-  await fetch(`${API_BASE}/api/profile`, {
+  const res = await fetch(`${API_BASE}/api/profile`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
     body: JSON.stringify(body),
   });
+  if (!res.ok) {
+    const e = await res.json().catch(() => ({}));
+    alert('Could not save profile: ' + (e.detail || res.status));
+    return;
+  }
   profileModal.classList.remove('is-open');
 });
 
