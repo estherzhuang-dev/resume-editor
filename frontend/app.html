@@ -26,6 +26,7 @@
       <div id="panel-logged-in" hidden>
         <div class="panel__avatar" id="panel-avatar">👤</div>
         <div class="panel__name" id="panel-username"></div>
+        <button class="btn btn--ghost btn--sm" id="edit-profile-btn" style="margin-top:8px;">Edit profile</button>
         <div class="panel__stats">
           <div class="stat"><span class="stat__num" id="stat-resumes">0</span><span class="stat__label">Resumes</span></div>
           <div class="stat" id="stat-applied-card"><span class="stat__num" id="stat-applied">0</span><span class="stat__label">Applied</span></div>
@@ -73,6 +74,22 @@
       <div id="job-modal-body"></div>
       <div class="modal__actions">
         <button class="btn btn--ghost btn--sm" id="job-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 用户资料弹窗（简历版头用） -->
+  <div class="modal" id="profile-modal">
+    <div class="modal__card">
+      <h3>Your profile</h3>
+      <p class="sub">These fields appear in your resume header.</p>
+      <label class="field"><span>Name</span><input id="p-name" placeholder="Your full name"></label>
+      <label class="field"><span>City</span><input id="p-city" placeholder="Shanghai"></label>
+      <label class="field"><span>Phone</span><input id="p-phone" placeholder="+86 13xxxxxxxxx"></label>
+      <label class="field"><span>LinkedIn</span><input id="p-linkedin" placeholder="linkedin.com/in/..."></label>
+      <div class="modal__actions">
+        <button class="btn" id="profile-save">Save</button>
+        <button class="btn btn--ghost btn--sm" id="profile-cancel">Cancel</button>
       </div>
     </div>
   </div>

@@ -120,7 +120,19 @@ def me(authorization: str = Header(default="")):
     user = db.get_user_by_id(uid)
     if not user:
         raise HTTPException(status_code=401, detail="user not found")
-    return {"user_id": user["id"], "username": user["username"], "email": user["email"], "role": user["role"]}
+    return {"user_id": user["id"], "username": user["username"], "email": user["email"], "role": user["role"],
+            "name": user.get("name"), "city": user.get("city"), "phone": user.get("phone"), "linkedin": user.get("linkedin")}
+
+
+@app.put("/api/profile")
+async def update_profile(request: Request, authorization: str = Header(default="")):
+    user = current_user(authorization)
+    body = await request.json()
+    db.update_user_profile(
+        user["id"],
+        body.get("name"), body.get("city"), body.get("phone"), body.get("linkedin"),
+    )
+    return {"ok": True}
 
 
 def current_user(authorization: str):

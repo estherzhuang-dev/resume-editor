@@ -58,21 +58,14 @@ function bindUpload(btnId, statusId, textareaId) {
 }
 
 /* ---------- shared: resume preview ---------- */
-function resumePreviewHTML(data) {
-  const h = data.header || {};
-  const sections = data.sections || [];
-  const headerHTML = (h.name || h.contact)
-    ? `<div class="rp-name">${h.name || ''}</div><div class="rp-contact">${h.contact || ''}</div>`
-    : '';
-  return `<div class="resume-preview" id="resume-preview">
-    ${headerHTML}
-    ${sections.map(s => `
-      <div class="rp-section">
-        <div class="rp-title">${s.title}</div>
-        ${(s.items || []).map(it => `<div class="rp-item">${it}</div>`).join('')}
-      </div>
-    `).join('')}
-  </div>`;
+async function getProfile() {
+  const token = localStorage.getItem('resumeup_token');
+  if (!token) return {};
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/me`, { headers: { 'Authorization': `Bearer ${token}` } });
+    if (res.ok) return await res.json();
+  } catch (e) { /* ignore */ }
+  return {};
 }
 
 /* ---------- shared: save + mark applied ---------- */
@@ -86,6 +79,12 @@ function actionsHTML() {
       ${saveMenuHTML()}
       <span class="upload-note" id="save-status"></span>
     </div>`;
+}
+
+function missingNote(data) {
+  const mf = (data && data.missing_fields) || [];
+  if (!mf.length) return '';
+  return `<div class="upload-note" style="color:#8a3b33;margin-top:12px;">Missing info: ${mf.join(', ')} — please add these in your experiences.</div>`;
 }
 
 function bindSave(container) {
@@ -280,7 +279,8 @@ async function generateResume() {
     const data = await res.json();
     lastResult = data;
     lastSource = 'generated';
-    out.innerHTML = '<h4>Your resume</h4>' + resumePreviewHTML(data) + actionsHTML();
+    const profile = await getProfile();
+    out.innerHTML = '<h4>Your resume</h4>' + renderResumeHTML(data, profile) + missingNote(data) + actionsHTML();
     out.hidden = false;
     out.scrollIntoView({ behavior: 'smooth' });
     bindSave(out);
@@ -313,6 +313,7 @@ async function optimizeResume() {
     const data = await res.json();
     lastResult = data;
     lastSource = 'optimized';
+    const profile = await getProfile();
 
     const issues = (data.issues || []).map(i => `
       <div class="issue">
@@ -330,7 +331,8 @@ async function optimizeResume() {
       <h4>Issues found (${(data.issues || []).length})</h4>
       ${issues || '<p class="muted">No issues found.</p>'}
       ${gaps ? `<h4 style="margin-top:24px;">Missing from your resume</h4><ul class="gap-list">${gaps}</ul>` : ''}
-      ${data.revised_resume ? '<h4 style="margin-top:24px;">Revised resume</h4>' + resumePreviewHTML(data.revised_resume) : ''}
+      ${data.revised_resume ? '<h4 style="margin-top:24px;">Revised resume</h4>' + renderResumeHTML(data.revised_resume, profile) : ''}
+      ${missingNote(data)}
       ${actionsHTML()}
     `;
     out.hidden = false;

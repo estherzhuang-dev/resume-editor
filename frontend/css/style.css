@@ -323,13 +323,19 @@ button { font-family: inherit; }
 .upload-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
 
 /* resume preview */
-.resume-preview { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 34px 40px; max-width: 720px; }
-.rp-name { font-size: 26px; font-weight: 700; text-align: center; }
-.rp-contact { text-align: center; color: var(--muted); font-size: 13px; margin: 4px 0 20px; }
-.rp-section { margin-bottom: 16px; }
-.rp-title { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; margin-bottom: 8px; }
-.rp-item { font-size: 14px; line-height: 1.5; margin-bottom: 5px; padding-left: 14px; position: relative; }
-.rp-item::before { content: "•"; position: absolute; left: 0; color: var(--sage-deep); }
+.resume-preview { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 32px 36px; max-width: 720px; }
+.rp-name { font-size: 26px; font-weight: 700; text-align: center; line-height: 1.2; }
+.rp-contact { text-align: center; color: var(--muted); font-size: 12px; margin: 2px 0 16px; }
+.rp-section { margin-bottom: 12px; }
+.rp-heading { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1.2px solid var(--ink); padding-bottom: 3px; margin-bottom: 6px; }
+.rp-entry { margin-bottom: 8px; }
+.rp-entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rp-org { font-weight: 700; font-size: 13px; }
+.rp-dates { font-size: 12px; white-space: nowrap; }
+.rp-role { font-style: italic; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.rp-bullets { margin: 3px 0 0 0; padding-left: 14px; list-style: none; }
+.rp-bullets li { font-size: 12px; line-height: 1.4; margin-bottom: 3px; position: relative; }
+.rp-bullets li::before { content: "•"; position: absolute; left: -12px; color: var(--sage-deep); }
 
 /* optimize result */
 .issue { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 10px; background: #fff; }
@@ -438,8 +444,6 @@ body { font-size: 17px; }
 .req-card__why { font-size: 14px; }
 .issue__problem { font-size: 15px; }
 .issue__fix { font-size: 14px; }
-.rp-item { font-size: 15px; }
-.rp-contact { font-size: 14px; }
 .panel__hint, .manual-entry, .upload-note { font-size: 15px; }
 .stat__label { font-size: 13px; }
 .history-item__title { font-size: 14px; }

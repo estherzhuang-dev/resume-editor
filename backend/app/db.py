@@ -84,7 +84,7 @@ def _schema():
     id_col = "SERIAL PRIMARY KEY" if IS_PG else "INTEGER PRIMARY KEY AUTOINCREMENT"
     ts = "TIMESTAMP" if IS_PG else "DATETIME"
     return [
-        f"CREATE TABLE IF NOT EXISTS users (id {id_col}, username TEXT UNIQUE, password_hash TEXT, email TEXT, role TEXT DEFAULT 'user', disabled INTEGER DEFAULT 0, created_at {ts} DEFAULT CURRENT_TIMESTAMP)",
+        f"CREATE TABLE IF NOT EXISTS users (id {id_col}, username TEXT UNIQUE, password_hash TEXT, email TEXT, name TEXT, city TEXT, phone TEXT, linkedin TEXT, role TEXT DEFAULT 'user', disabled INTEGER DEFAULT 0, created_at {ts} DEFAULT CURRENT_TIMESTAMP)",
         f"CREATE TABLE IF NOT EXISTS job_categories (id {id_col}, name TEXT, parent_id INTEGER, sort_order INTEGER DEFAULT 0)",
         f"CREATE TABLE IF NOT EXISTS jobs (id {id_col}, job_id TEXT UNIQUE, category_id INTEGER, title TEXT, brief TEXT, domain TEXT, function_family TEXT, engagement_levels TEXT, key_behaviours_top3 TEXT, key_skills_top3 TEXT, behaviour_profile TEXT, tech_profile TEXT, jd_signals TEXT, core_deliverables TEXT, entry_difficulty INTEGER, competition INTEGER, conversion TEXT, base_jd TEXT, parsed_requirements TEXT, updated_at {ts} DEFAULT CURRENT_TIMESTAMP)",
         f"CREATE TABLE IF NOT EXISTS behaviours (code TEXT PRIMARY KEY, name TEXT, level_1_baseline TEXT, level_2_important TEXT, level_3_critical TEXT, how_to_prove TEXT)",
@@ -104,10 +104,11 @@ def init_db():
     for stmt in _schema():
         conn.cursor().execute(stmt)
     if not IS_PG:
-        try:
-            conn.cursor().execute("ALTER TABLE users ADD COLUMN disabled INTEGER DEFAULT 0")
-        except Exception:
-            pass
+        for col in ["disabled INTEGER DEFAULT 0", "name TEXT", "city TEXT", "phone TEXT", "linkedin TEXT"]:
+            try:
+                conn.cursor().execute(f"ALTER TABLE users ADD COLUMN {col}")
+            except Exception:
+                pass
     conn.commit()
     conn.close()
 
@@ -245,6 +246,15 @@ def set_user_disabled(user_id, disabled):
     _ensure()
     conn = _connect()
     _run(conn, "UPDATE users SET disabled = ? WHERE id = ?", (1 if disabled else 0, user_id))
+    conn.commit()
+    conn.close()
+
+
+def update_user_profile(user_id, name=None, city=None, phone=None, linkedin=None):
+    _ensure()
+    conn = _connect()
+    _run(conn, "UPDATE users SET name = ?, city = ?, phone = ?, linkedin = ? WHERE id = ?",
+         (name, city, phone, linkedin, user_id))
     conn.commit()
     conn.close()
 

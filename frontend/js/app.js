@@ -176,5 +176,38 @@ const jobModal = document.getElementById('job-modal');
 document.getElementById('job-modal-close').addEventListener('click', () => { jobModal.classList.remove('is-open'); });
 jobModal.addEventListener('click', (e) => { if (e.target === jobModal) jobModal.classList.remove('is-open'); });
 
+// 用户资料编辑
+const profileModal = document.getElementById('profile-modal');
+document.getElementById('edit-profile-btn').addEventListener('click', async () => {
+  const token = localStorage.getItem('resumeup_token');
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/me`, { headers: { 'Authorization': `Bearer ${token}` } });
+    const u = res.ok ? await res.json() : {};
+    document.getElementById('p-name').value = u.name || '';
+    document.getElementById('p-city').value = u.city || '';
+    document.getElementById('p-phone').value = u.phone || '';
+    document.getElementById('p-linkedin').value = u.linkedin || '';
+    profileModal.classList.add('is-open');
+  } catch (e) { /* ignore */ }
+});
+document.getElementById('profile-cancel').addEventListener('click', () => { profileModal.classList.remove('is-open'); });
+profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('is-open'); });
+document.getElementById('profile-save').addEventListener('click', async () => {
+  const token = localStorage.getItem('resumeup_token');
+  const body = {
+    name: document.getElementById('p-name').value.trim(),
+    city: document.getElementById('p-city').value.trim(),
+    phone: document.getElementById('p-phone').value.trim(),
+    linkedin: document.getElementById('p-linkedin').value.trim(),
+  };
+  await fetch(`${API_BASE}/api/profile`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+  profileModal.classList.remove('is-open');
+});
+
 renderDomains();
 initAuth();
