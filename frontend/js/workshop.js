@@ -89,7 +89,7 @@ function missingNote(data) {
 
 function bindSave(container) {
   const btn = container.querySelector('#save-btn');
-  if (btn) btn.addEventListener('click', () => saveResume(btn));
+  if (btn) btn.onclick = () => saveResume(btn);
   bindSaveMenu(container);
 }
 
