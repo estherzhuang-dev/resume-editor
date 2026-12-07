@@ -105,7 +105,10 @@ def init_db():
         conn.cursor().execute(stmt)
     for col in ["disabled INTEGER DEFAULT 0", "name TEXT", "city TEXT", "phone TEXT", "linkedin TEXT"]:
         try:
-            conn.cursor().execute(f"ALTER TABLE users ADD COLUMN {col}")
+            if IS_PG:
+                conn.cursor().execute(f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {col}")
+            else:
+                conn.cursor().execute(f"ALTER TABLE users ADD COLUMN {col}")
         except Exception:
             pass
     conn.commit()
