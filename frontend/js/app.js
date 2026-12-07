@@ -187,7 +187,7 @@ document.getElementById('edit-profile-btn').addEventListener('click', async () =
     document.getElementById('p-name').value = u.name || '';
     document.getElementById('p-city').value = u.city || '';
     document.getElementById('p-phone').value = u.phone || '';
-    document.getElementById('p-linkedin').value = u.linkedin || '';
+    document.getElementById('p-email').value = u.email || '';
     profileModal.classList.add('is-open');
   } catch (e) { /* ignore */ }
 });
@@ -199,7 +199,7 @@ document.getElementById('profile-save').addEventListener('click', async () => {
     name: document.getElementById('p-name').value.trim(),
     city: document.getElementById('p-city').value.trim(),
     phone: document.getElementById('p-phone').value.trim(),
-    linkedin: document.getElementById('p-linkedin').value.trim(),
+    email: document.getElementById('p-email').value.trim(),
   };
   const res = await fetch(`${API_BASE}/api/profile`, {
     method: 'PUT',

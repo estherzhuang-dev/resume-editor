@@ -252,11 +252,11 @@ def set_user_disabled(user_id, disabled):
     conn.close()
 
 
-def update_user_profile(user_id, name=None, city=None, phone=None, linkedin=None):
+def update_user_profile(user_id, name=None, city=None, phone=None, email=None):
     _ensure()
     conn = _connect()
-    _run(conn, "UPDATE users SET name = ?, city = ?, phone = ?, linkedin = ? WHERE id = ?",
-         (name, city, phone, linkedin, user_id))
+    _run(conn, "UPDATE users SET name = ?, city = ?, phone = ?, email = ? WHERE id = ?",
+         (name, city, phone, email, user_id))
     conn.commit()
     conn.close()
 

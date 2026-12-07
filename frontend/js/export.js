@@ -28,9 +28,8 @@ function renderHeader(profile) {
   const name = (p.name || '').trim();
   const city = (p.city || '').trim();
   const phone = (p.phone || '').trim() || '+86 13xxxxxxxxx';
-  const email = (p.email || '').trim() || 'yourname@example.com';
-  const linkedin = (p.linkedin || '').trim();
-  const parts = [city, phone, email, linkedin].filter(Boolean);
+  const email = (p.email || '').trim();
+  const parts = [city, phone, email].filter(Boolean);
   const nameHTML = name ? `<div class="rp-name">${escapeHtml(name)}</div>` : '';
   const contactHTML = parts.length ? `<div class="rp-contact">${escapeHtml(parts.join(' | '))}</div>` : '';
   return nameHTML + contactHTML;
