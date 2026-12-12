@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>02 · The problem</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content { position: absolute; top: 150px; left: 100px; right: 100px; bottom: 120px; }
+  .layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 90px; height: 100%; align-items: center; }
+  .stats { display: flex; flex-direction: column; gap: 30px; }
+  .stat { border-top: 1px solid var(--border); padding-top: 18px; display: flex; align-items: baseline; gap: 24px; }
+  .stat .num { font-family: var(--serif); font-size: 78px; line-height: 1; color: var(--sage-deep); }
+  .stat .lbl { font-size: 26px; color: var(--muted); line-height: 1.4; }
+  .note { margin-top: 10px; font-size: 24px; color: var(--faint); line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="masthead"><div class="wordmark">Resume<b>Up</b></div><div class="section-label">01 · Establish the need</div></div>
+  <div class="content">
+    <div class="layout">
+      <div>
+        <h1>Students have the <em>experience</em> — they just can't turn it into a resume.</h1>
+        <p class="lead" style="margin-top:36px;">The real gap is not "writing looks pretty", but building an explainable match between real experience and what the role asks for.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="num">93%</span><span class="lbl">of university students say they need support making a resume</span></div>
+        <div class="stat"><span class="num">74.9%</span><span class="lbl">report difficulty creating a resume</span></div>
+        <div class="stat"><span class="num">59.3%</span><span class="lbl">had no experience and didn't know where to start</span></div>
+        <p class="note">Plus: paid "AI rewriting" costs 50–199 yuan, and 19.6% of recruiters reject fully AI-generated applications outright.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: China Youth Daily survey · TopResume survey</span><span>ResumeUp</span></div>
+</body>
+</html>

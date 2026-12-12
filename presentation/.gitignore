@@ -1,0 +1,6 @@
+# 报告源文件（大文件/二进制，不进 git，仅本地参考）
+*.docx
+*.pdf
+report_extracted.txt
+group project*.md
+oral presentation requirement.txt

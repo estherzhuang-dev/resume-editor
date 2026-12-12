@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>08 · In action</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content { position: absolute; top: 150px; left: 100px; right: 100px; bottom: 120px; }
+  .baf { display: grid; grid-template-columns: 1fr auto 1fr; gap: 34px; align-items: center; margin-top: 52px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 34px 32px; }
+  .card .tag { font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+  .card .txt { font-size: 34px; line-height: 1.55; }
+  .card .txt b { color: var(--sage-deep); }
+  .arrow { font-family: var(--serif); font-size: 56px; color: var(--sage-deep); }
+  .sub { margin-top: 40px; font-size: 28px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="masthead"><div class="wordmark">Resume<b>Up</b></div><div class="section-label">06 · In action</div></div>
+  <div class="content">
+    <h1>One student, one JD, <em>one page</em>.</h1>
+    <div class="baf">
+      <div class="card"><div class="tag">Plain-language input</div><div class="txt">"The tricky part was that three of us had different assumptions on revenue, margin and capex — a 12% gap between top-down and bottom-up — so I standardised the data collection and merged the assumptions into one model."</div></div>
+      <div class="arrow">→</div>
+      <div class="card"><div class="tag">Resume bullet</div><div class="txt">"Resolved a <b>12%</b> top-down versus bottom-up assumption gap by standardising data collection and merging both assumption sets into a single model."</div></div>
+    </div>
+    <p class="sub">Same case: a finance student with <b>no internship</b> → five of six experiences kept (tutoring dropped as irrelevant), and the system did <b>not</b> invent an internship — the section simply doesn't appear.</p>
+  </div>
+  <div class="foot"><span>Facts preserved · contribution made explicit · nothing invented</span><span>ResumeUp</span></div>
+</body>
+</html>

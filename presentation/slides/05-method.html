@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>05 · Our method</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content { position: absolute; top: 150px; left: 100px; right: 100px; bottom: 120px; }
+  .goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 48px; }
+  .goal { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; border-top: 5px solid var(--sage); }
+  .goal .t { font-family: var(--serif); font-size: 42px; }
+  .goal .d { font-size: 28px; color: var(--muted); line-height: 1.5; margin-top: 12px; }
+  .flow { margin-top: 52px; background: var(--card); border-radius: 16px; padding: 26px 30px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .flow .step { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 22px; font-size: 28px; }
+  .flow .arr { color: var(--sage-deep); font-size: 26px; }
+</style>
+</head>
+<body>
+  <div class="masthead"><div class="wordmark">Resume<b>Up</b></div><div class="section-label">04 · Our method</div></div>
+  <div class="content">
+    <h1>Three design goals.</h1>
+    <div class="goals">
+      <div class="goal"><div class="t">Relevance</div><div class="d">Start from the target role: analyse the JD first, then choose which experiences prove the fit.</div></div>
+      <div class="goal"><div class="t">Specificity</div><div class="d">Make the contribution explicit — action, responsibility, outcome — with numbers for scale and impact.</div></div>
+      <div class="goal"><div class="t">Readability</div><div class="d">A formal, consistent one-page template with clear typographic hierarchy and spacing.</div></div>
+    </div>
+    <div class="flow">
+      <span class="step">JD</span><span class="arr">→</span>
+      <span class="step">Parse</span><span class="arr">→</span>
+      <span class="step">Experiences</span><span class="arr">→</span>
+      <span class="step">Select</span><span class="arr">→</span>
+      <span class="step">Rewrite</span><span class="arr">→</span>
+      <span class="step">One-page resume</span>
+    </div>
+  </div>
+  <div class="foot"><span>Grounded in person–job fit (Tsai 2011), competency statements (Bright &amp; Hutton 2000), formal layouts (Arnulf 2010)</span><span>ResumeUp</span></div>
+</body>
+</html>

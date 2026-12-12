@@ -28,3 +28,6 @@ Thumbs.db
 # natapp 客户端（含 authtoken，不提交）
 backend/natapp.exe
 backend/run_natapp.bat
+
+# Agent Skills（本地安装的技能，不提交）
+.agents/

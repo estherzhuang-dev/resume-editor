@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向 C · 学术白（数据报告）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #EDEFF2; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", Arial, sans-serif; padding: 28px 28px 60px; }
+  .label-bar { max-width: 1400px; margin: 0 auto 20px; color: #5A5F68; font-size: 15px; display: flex; align-items: baseline; gap: 12px; }
+  .label-bar b { font-size: 20px; color: #1F1F1F; }
+  .slide { width: 100%; max-width: 1400px; margin: 0 auto 28px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.14); border-radius: 4px; }
+
+  /* ===== 方向 C 视觉 ===== */
+  .c { background: #FFFFFF; color: #1F1F1F; }
+  .c-cover { display: flex; flex-direction: column; justify-content: center; padding: 0 7vw; }
+  .c-cover .meta { font-size: 1.05vw; letter-spacing: .14em; color: #6E7490; text-transform: uppercase; margin-bottom: 2vw; }
+  .c-cover h1 { font-weight: 700; font-size: 5.4vw; line-height: 1.02; letter-spacing: -.02em; }
+  .c-cover .rule { width: 6vw; height: 5px; background: #3B5B92; margin: 1.8vw 0; }
+  .c-cover .sub { font-size: 1.5vw; color: #565B66; max-width: 52ch; }
+
+  .c-data { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; padding: 0 7vw; }
+  .c-data h2 { font-weight: 700; font-size: 2.9vw; line-height: 1.15; }
+  .c-data .viz { display: flex; flex-direction: column; gap: 1.6vw; }
+  .c-bar-row { }
+  .c-bar-row .lab { font-size: 1.15vw; color: #565B66; margin-bottom: .4vw; }
+  .c-bar { height: 3.2vw; background: #ECEFF4; border-radius: 2px; position: relative; }
+  .c-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+  .c-bar .val { position: absolute; right: .6vw; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 1.3vw; color: #1F1F1F; }
+  .c-foot { position: absolute; bottom: 5%; left: 7vw; font-size: .95vw; color: #8A8F99; }
+  .c-foot .src { font-style: italic; }
+</style>
+</head>
+<body>
+  <div class="label-bar"><b>方向 C · 学术白</b>（数据报告）——纯白底 + 网格 + 克制单一强调色，数据可视化为主，像一份严谨的研究汇报</div>
+
+  <!-- 封面 -->
+  <div class="slide c c-cover">
+    <div class="meta">ResumeUp · AI resume generation &amp; optimization</div>
+    <h1>Turning scattered experiences into a job-targeted resume.</h1>
+    <div class="rule"></div>
+    <div class="sub">A course project on an AI-assisted resume tool for business students preparing for internships.</div>
+  </div>
+
+  <!-- 数据页：需求证据 -->
+  <div class="slide c c-data">
+    <h2>The need:<br>students want help, not just a template.</h2>
+    <div class="viz">
+      <div class="c-bar-row">
+        <div class="lab">Need support making a resume</div>
+        <div class="c-bar"><div class="fill" style="width:93%; background:#3B5B92;"></div><div class="val">93%</div></div>
+      </div>
+      <div class="c-bar-row">
+        <div class="lab">Report difficulty creating a resume</div>
+        <div class="c-bar"><div class="fill" style="width:74.9%; background:#6E8BB5;"></div><div class="val">74.9%</div></div>
+      </div>
+      <div class="c-bar-row">
+        <div class="lab">No experience, didn't know where to start</div>
+        <div class="c-bar"><div class="fill" style="width:59.3%; background:#A8BAD4;"></div><div class="val">59.3%</div></div>
+      </div>
+    </div>
+    <div class="c-foot"><span class="src">Source: China Youth Daily survey</span> · n = university students</div>
+  </div>
+</body>
+</html>

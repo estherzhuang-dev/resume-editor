@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>07 · The AI core</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content { position: absolute; top: 150px; left: 100px; right: 100px; bottom: 120px; }
+  .layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; height: 100%; align-items: center; }
+  .fn { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; }
+  .fn .name { font-size: 30px; font-weight: 600; }
+  .fn .pipe { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .fn .p { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; font-size: 28px; font-family: ui-monospace, Consolas, monospace; color: var(--sage-deep); }
+  .fn .arr { color: var(--faint); font-size: 22px; }
+  .kb { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 30px 28px; }
+  .kb .h { font-family: var(--serif); font-size: 36px; margin-bottom: 20px; }
+  .kb .row { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--border); }
+  .kb .row:last-child { border-bottom: 0; }
+  .kb .row .l { font-size: 28px; }
+  .kb .row .n { font-family: var(--serif); font-size: 32px; color: var(--sage-deep); }
+</style>
+</head>
+<body>
+  <div class="masthead"><div class="wordmark">Resume<b>Up</b></div><div class="section-label">05 · Show the design</div></div>
+  <div class="content">
+    <div class="layout">
+      <div>
+        <h1>A modular prompt pipeline over a shared knowledge base.</h1>
+        <div style="margin-top:42px;">
+          <div class="fn"><div class="name">① Parse JD</div><div class="pipe"><span class="p">jd_parse</span></div></div>
+          <div class="fn"><div class="name">② Experiences → Resume</div><div class="pipe"><span class="p">jd_parse</span><span class="arr">→</span><span class="p">career_profile</span><span class="arr">→</span><span class="p">resume_generate</span></div></div>
+          <div class="fn"><div class="name">③ Optimize Resume</div><div class="pipe"><span class="p">jd_parse</span><span class="arr">→</span><span class="p">resume_optimize</span></div></div>
+        </div>
+      </div>
+      <div class="kb">
+        <div class="h">Knowledge base — injected into every prompt</div>
+        <div class="row"><span class="l">Job library (roles)</span><span class="n">49</span></div>
+        <div class="row"><span class="l">Scoring standards (behaviours + skills)</span><span class="n">16 + 33</span></div>
+        <div class="row"><span class="l">Experience taxonomy</span><span class="n">93</span></div>
+        <div class="row"><span class="l">Classification rules</span><span class="n">14</span></div>
+        <div class="row"><span class="l">JD keyword disambiguation</span><span class="n">34</span></div>
+        <div class="row"><span class="l">Writing guide (before→after corpus)</span><span class="n">291</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Design decision: separate domain knowledge from model behaviour</span><span>ResumeUp</span></div>
+</body>
+</html>

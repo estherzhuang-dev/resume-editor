@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向 A · 自然商务（品牌延展）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #E8E4DA; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", Arial, sans-serif; padding: 28px 28px 60px; }
+  .label-bar { max-width: 1400px; margin: 0 auto 20px; color: #4a4a45; font-size: 15px; display: flex; align-items: baseline; gap: 12px; }
+  .label-bar b { font-size: 20px; color: #1F1F1F; }
+  .slide { width: 100%; max-width: 1400px; margin: 0 auto 28px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.16); border-radius: 4px; }
+
+  /* ===== 方向 A 视觉 ===== */
+  .a-cover { background: linear-gradient(180deg, #2F4A3C 0%, #4A6755 24%, #6E8A6E 48%, #A9BC9E 72%, #CDD8C3 88%, #F7F4EC 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .a-cover .wordmark { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); font-family: Georgia, serif; font-size: 22px; letter-spacing: .01em; color: #E7EDE5; }
+  .a-cover .wordmark b { color: #D7E3CE; font-weight: 400; }
+  .a-cover h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 6.4vw; line-height: 1.04; color: #1F1F1F; letter-spacing: -.02em; max-width: 15ch; }
+  .a-cover .sub { margin-top: 2.2vw; font-size: 1.5vw; color: rgba(31,31,31,.78); max-width: 52ch; }
+  .a-cover .tag { margin-top: 1.4vw; font-size: 1.05vw; letter-spacing: .18em; color: rgba(31,31,31,.55); text-transform: uppercase; }
+
+  .a-data { background: #F7F4EC; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; padding: 0 7vw; }
+  .a-data .left h2 { font-family: Georgia, serif; font-weight: 400; font-size: 3.6vw; line-height: 1.1; color: #1F1F1F; }
+  .a-data .left h2 em { font-style: normal; color: #4A6755; }
+  .a-data .right { display: flex; flex-direction: column; gap: 2vw; }
+  .a-stat { border-top: 1px solid #D9D4C8; padding-top: 1.2vw; }
+  .a-stat .num { font-family: Georgia, serif; font-size: 5.6vw; color: #2F4A3C; line-height: 1; }
+  .a-stat .lbl { margin-top: .5vw; font-size: 1.35vw; color: #6E6A60; line-height: 1.4; }
+  .a-foot { position: absolute; bottom: 5%; left: 7vw; font-size: 1vw; color: #8A857A; }
+</style>
+</head>
+<body>
+  <div class="label-bar"><b>方向 A · 自然商务</b>（品牌延展）——米白 + 鼠尾草绿 + 衬线标题，延续 ResumeUp 官网气质，留白克制、自然高级</div>
+
+  <!-- 封面 -->
+  <div class="slide a-cover">
+    <div class="wordmark">Resume<b>Up</b></div>
+    <h1>Where Every Experience<br>Finds Its Voice</h1>
+    <div class="sub">Turning scattered internships, projects and campus moments into a job-targeted, evidence-based resume.</div>
+    <div class="tag">AI · Resume · Course Project</div>
+  </div>
+
+  <!-- 数据页：需求证据 -->
+  <div class="slide a-data">
+    <div class="left">
+      <h2>Students <em>need</em> this help — not just a nicer template.</h2>
+    </div>
+    <div class="right">
+      <div class="a-stat"><div class="num">93%</div><div class="lbl">of university students say they need support making a resume</div></div>
+      <div class="a-stat"><div class="num">74.9%</div><div class="lbl">report difficulty creating a resume</div></div>
+      <div class="a-stat"><div class="num">59.3%</div><div class="lbl">had no experience and didn't know where to start</div></div>
+    </div>
+    <div class="a-foot">Source: China Youth Daily survey</div>
+  </div>
+</body>
+</html>
