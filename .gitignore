@@ -31,3 +31,4 @@ backend/run_natapp.bat
 
 # Agent Skills（本地安装的技能，不提交）
 .agents/
+.claude/skills/
