@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>08 · Live demo</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content { position: absolute; top: 140px; left: 100px; right: 100px; bottom: 120px; display: flex; flex-direction: column; }
+  .vidwrap { flex: 1; display: flex; align-items: center; justify-content: center; margin-top: 24px; }
+  video { width: 78%; max-height: 660px; border-radius: 16px; box-shadow: 0 16px 48px rgba(0,0,0,.2); border: 1px solid var(--border); background: #000; }
+</style>
+</head>
+<body>
+  <div class="masthead"><div class="wordmark">Resume<b>Up</b></div><div class="section-label">06 · In action</div></div>
+  <div class="content">
+    <h1>Watch it <em>work</em>.</h1>
+    <div class="vidwrap">
+      <video src="../demo.mp4" controls preload="metadata" playsinline></video>
+    </div>
+  </div>
+  <div class="foot"><span>Live demo · paste a JD → parse → generate a one-page resume</span><span>ResumeUp</span></div>
+</body>
+</html>
